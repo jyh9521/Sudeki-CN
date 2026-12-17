@@ -1,0 +1,55 @@
+"""Offline check of a built package against the catalogs.
+
+    python tests/check_package.py [build/package]
+"""
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from sudeki_loc import catalog, wrap  # noqa: E402
+from sudeki_loc.baf import Baf  # noqa: E402
+from sudeki_loc.font import Pdo  # noqa: E402
+from sudeki_loc.texts import SpeechFile, StringBank, UiStrings  # noqa: E402
+
+
+def main() -> int:
+    pkg = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "build" / "package"
+    mod = pkg / "SudekiFix" / "mods" / "zh-CN"
+    b = Baf.parse((mod / "Fonts.baf").read_bytes())
+    sf = SpeechFile.parse((mod / "sound" / "Speech" / "speech.1.sf").read_bytes())
+    got = {f"ui:{i:03d}": s for i, s in enumerate(UiStrings.parse(b.get("UIStringDataENG.mao")).strings)}
+    got.update({f"str:{g}:{s}": t for g, s, t in StringBank.parse(b.get("Strings.1.dat")).items()})
+    got.update({f"sp:{k}:{i}": t for k, i, t in sf.items()})
+    bad = n = shipped = 0
+    for name in ("ui", "strings", "speech"):
+        for e in catalog.load(ROOT / "locales" / "zh-CN" / "catalogs" / f"{name}.json")["strings"]:
+            n += 1
+            g = got.get(e["id"])
+            if e["disposition"] == "translated":
+                shipped += 1
+                ok = g is not None and wrap.decode(g) == e["target"] and g == wrap.encode(e["target"])
+            else:
+                ok = g == e["source"]
+            if not ok:
+                bad += 1
+                print("MISMATCH", e["id"])
+    missing = {}
+    for font in ("VERDANA_16", "VERDANA_18"):
+        have = {g.char for g in Pdo.parse(b.get(f"{font}.PDO")).glyphs}
+        need = set()
+        for t in got.values():
+            need.update(wrap.TOKEN.sub("", t))
+        # VERDANA_18 ships without "?" (U+003F) in the original game
+        known = {"?"} if font == "VERDANA_18" else set()
+        miss = sorted(c for c in need if ord(c) not in have and c not in known)
+        if miss:
+            missing[font] = "".join(miss)
+    print(f"entries {n}, shipped translations {shipped}, mismatches {bad}")
+    print(f"glyphs missing: {missing or 'none'}")
+    return 1 if bad or missing else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

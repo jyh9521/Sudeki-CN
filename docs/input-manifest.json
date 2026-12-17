@@ -1,0 +1,35 @@
+{
+ "game": "Sudeki (GOG, English install)",
+ "files": [
+  {
+   "path": "SUDEKI.exe",
+   "size": 3837952,
+   "sha256": "8ceb1d3cf667ad906f13252cb5bdf762eb018ebbecb8bffeb92f3b27b0dfbb94"
+  },
+  {
+   "path": "Fonts.baf",
+   "size": 8017920,
+   "sha256": "4c906e0ebf24edf2f222201ca6296bd187a75a1d3614d1d909be13a01b108677"
+  },
+  {
+   "path": "SOLData.baf",
+   "size": 827656192,
+   "sha256": "9e604ec2b4736a99e16a4c76dee5842665cd3d138db44a8a694f105fa7ed360c"
+  },
+  {
+   "path": "controller.baf",
+   "size": 724992,
+   "sha256": "587c5fd3a17782767e139daef4ede3d22f9f4dd6362125a78b67fb74b946c5ea"
+  },
+  {
+   "path": "sound/Speech/speech.1.sf",
+   "size": 24380982,
+   "sha256": "527df731e841a567ee1ffca67f3c1ca9ece6f8de45d08b81148efe1a6e4aa887"
+  },
+  {
+   "path": "launcherdata/Eng/UserStrings.xml",
+   "size": 36252,
+   "sha256": "1630ca1670d46781eee2d4f1df2b79bc4f96da8f77aef097b71ad3d87cd76098"
+  }
+ ]
+}

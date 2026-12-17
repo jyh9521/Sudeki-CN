@@ -1,0 +1,10 @@
+{
+ "font_file": "build/dependencies/SourceHanSansSC-Regular.otf",
+ "font_sha256": "f1d8611151880c6c336aabeac4640ef434fa13cbfbf1ffe82d0a71b2a5637256",
+ "atlas_size": [2048, 2048],
+ "styles": {
+  "VERDANA_16": {"em": 22, "baseline": 23, "cell": 28},
+  "VERDANA_18": {"em": 24, "baseline": 26, "cell": 32}
+ },
+ "extra_chars": "，。、；：？！（）《》「」『』【】—…·％＋－０１２３４５６７８９"
+}
