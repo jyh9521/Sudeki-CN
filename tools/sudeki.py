@@ -3,7 +3,9 @@
 
     python tools/sudeki.py manifest --game "C:/Program Files/GOG Galaxy/Games/Sudeki"
     python tools/sudeki.py extract  --game ...
+    python tools/sudeki.py import   locales/zh-CN/seeds/ui.json
     python tools/sudeki.py build    --game ... [--out build/package]
+    python tools/sudeki.py export
 
 The game directory is only read. Build output goes to build/ (ignored) as a
 SudekiFix mod (SudekiFix/mods/zh-CN); original game files are not replaced.
@@ -27,9 +29,16 @@ from sudeki_loc.font import CjkStyle, Pdo, build_font, read_tga, write_tga  # no
 from sudeki_loc.texts import SpeechFile, StringBank, UiStrings  # noqa: E402
 
 CATALOGS = ROOT / "locales" / "zh-CN" / "catalogs"
+SEEDS = ROOT / "locales" / "zh-CN" / "seeds"
 MANIFEST = ROOT / "docs" / "input-manifest.json"
 FONT_SPEC = ROOT / "locales" / "zh-CN" / "font.json"
+MENU_TEXT = ROOT / "locales" / "zh-CN" / "sudekifix-menu.json"
 MOD_DIR = "SudekiFix/mods/zh-CN"
+MENU_INI = "sudekifix_lang.ini"  # texts of SudekiFix's own option pages
+
+# Letters, scripture and spoken placeholders outside the speech file.
+STORY = {"str:1:5646", "str:1:5781", "str:1:5782", "str:37:6507", "str:37:6516", "str:37:9315"}
+DIALOGUE = {"str:1:4557"}
 
 GROUP_CONTEXT = {
     1: "Tutorial prompts, place names, journal and misc. text (mixed, roles to split)",
@@ -43,6 +52,22 @@ GROUP_CONTEXT = {
     44: "Map and area names",
     45: "Help tips",
 }
+
+
+def string_role(gid: int, sid: int, text: str) -> str:
+    """Group 1 mixes subtitles (with a coloured speaker name), quoted diary
+    and book pages, and plain prompts, place names and inspection notes."""
+    id_ = f"str:{gid}:{sid}"
+    if id_ in STORY:
+        return "story"
+    if id_ in DIALOGUE or gid == 1 and text.startswith("<colour='F0DC96'>"):
+        return "dialogue"
+    return "other"
+
+
+def menu_ini(menu: dict[str, str]) -> bytes:
+    lines = ["[Menu]"] + [f"{k}={_encode(t)}" for k, t in menu.items()]
+    return b"\xff\xfe" + ("\r\n".join(lines) + "\r\n").encode("utf-16-le")
 
 
 def cmd_manifest(a) -> None:
@@ -74,7 +99,7 @@ def extract_all(game: Path) -> dict[str, list[dict]]:
             f"str:{gid}:{sid}",
             f"{G.FONTS_BAF}:{G.STRINGS_EN}#{gid}/{sid}",
             GROUP_CONTEXT.get(gid, ""),
-            "unknown" if gid == 1 else "other",
+            string_role(gid, sid, text),
             text,
         )
         for gid, sid, text in sb.items()
@@ -99,6 +124,15 @@ def cmd_extract(a) -> None:
         merged, stats = cat.merge(fresh, cat.load(path))
         cat.save(path, rev, merged)
         print(f"{name}: {len(merged)} entries {stats}")
+
+
+def cmd_export(a) -> None:
+    """Write the translations as one seed file per catalog (no English text)."""
+    for name in ("ui", "strings", "speech"):
+        c = cat.load(CATALOGS / f"{name}.json")
+        seed = {e["id"]: e["target"] for e in c["strings"] if e["disposition"] == "translated"}
+        (SEEDS / f"{name}.json").write_text(json.dumps(seed, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+        print(f"{name}: {len(seed)} targets")
 
 
 def cmd_import(a) -> None:
@@ -167,9 +201,11 @@ def cmd_build(a) -> None:
     n_sp = sf.replace(m)
 
     chars = collect_chars(t for d in tr.values() for t in d.values())
+    menu = json.loads(MENU_TEXT.read_text(encoding="utf-8"))
+    chars |= collect_chars(menu.values())
     chars.update(spec.get("extra_chars", ""))
     font_path = ROOT / spec["font_file"]
-    report = {"ui": n_ui, "strings": n_str, "speech": n_sp, "chars": len(chars), "fonts": {}}
+    report = {"ui": n_ui, "strings": n_str, "speech": n_sp, "menu": len(menu), "chars": len(chars), "fonts": {}}
     for name in G.FONTS:
         st = spec["styles"][name]
         pdo = Pdo.parse(fonts.get(f"{name}.PDO"))
@@ -191,7 +227,8 @@ def cmd_build(a) -> None:
     (mod / G.FONTS_BAF).write_bytes(fonts.build())
     (mod / G.SPEECH_EN).write_bytes(sf.build())
     shutil.copyfile(ROOT / "mod" / "mod.ini", mod / "mod.ini")
-    files = ["mod.ini", G.FONTS_BAF, G.SPEECH_EN]
+    (mod / MENU_INI).write_bytes(menu_ini(menu))
+    files = ["mod.ini", MENU_INI, G.FONTS_BAF, G.SPEECH_EN]
     sums = [f"{G.sha256_file(mod / rel)}  {MOD_DIR}/{rel}" for rel in files]
     (out / "SHA256SUMS.txt").write_text("\n".join(sums) + "\n", encoding="utf-8", newline="\n")
     (out / "build-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -219,10 +256,11 @@ def main() -> None:
             s.add_argument("--zip", metavar="NAME", help="also write dist/NAME.zip")
     s = sub.add_parser("import")
     s.add_argument("file", help="JSON object mapping catalog id to target")
+    sub.add_parser("export", help="write locales/zh-CN/seeds from the catalogs")
     a = p.parse_args()
     if a.cmd == "build":
         Path(a.out).mkdir(parents=True, exist_ok=True)
-    {"manifest": cmd_manifest, "extract": cmd_extract, "build": cmd_build, "import": cmd_import}[a.cmd](a)
+    {"manifest": cmd_manifest, "extract": cmd_extract, "build": cmd_build, "import": cmd_import, "export": cmd_export}[a.cmd](a)
 
 
 if __name__ == "__main__":

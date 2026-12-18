@@ -8,6 +8,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+import json  # noqa: E402
+
 from sudeki_loc import catalog, wrap  # noqa: E402
 from sudeki_loc.baf import Baf  # noqa: E402
 from sudeki_loc.font import Pdo  # noqa: E402
@@ -35,6 +37,17 @@ def main() -> int:
             if not ok:
                 bad += 1
                 print("MISMATCH", e["id"])
+    menu = json.loads((ROOT / "locales" / "zh-CN" / "sudekifix-menu.json").read_text(encoding="utf-8"))
+    raw = (mod / "sudekifix_lang.ini").read_bytes()
+    lines = raw[2:].decode("utf-16-le").splitlines()
+    ini = dict(line.split("=", 1) for line in lines[1:])
+    if raw[:2] != b"\xff\xfe" or lines[0] != "[Menu]" or {k: wrap.decode(v) for k, v in ini.items()} != menu:
+        bad += 1
+        print("MISMATCH sudekifix_lang.ini")
+    if max(map(len, ini.values())) > 255:  # SudekiFix reads 255 characters
+        bad += 1
+        print("TOO LONG sudekifix_lang.ini")
+    got.update({f"menu:{k}": v for k, v in ini.items()})
     missing = {}
     for font in ("VERDANA_16", "VERDANA_18"):
         have = {g.char for g in Pdo.parse(b.get(f"{font}.PDO")).glyphs}

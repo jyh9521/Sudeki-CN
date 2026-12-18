@@ -37,3 +37,7 @@ VA 0x42af30 依次挂载 `fonts\`、`data\fonts\`、`data\`、`gfx\`、`data\gfx
 ## 换行
 
 排版只在 U+0020 处断行（VA 0x520e27 一带）。中文字体中把 U+0020 设为零宽，构建时在可断开的中文字符间插入 U+0020，译者写的可见空格改为 U+00A0（见 `src/sudeki_loc/wrap.py`，含避头尾规则）。副作用：仍是英文的文字会失去可见空格，全量翻译后只剩程序生成的文字受影响，需在游戏中排查。
+
+## SudekiFix 菜单文本
+
+SudekiFix 0.3.0 的设置页和按键页从模组文件夹的 `sudekifix_lang.ini` 读取译文（UTF-16 LE，带 BOM，`[Menu]` 段，`编号=译文`，每条最多 255 个字符）。译文在 `locales/zh-CN/sudekifix-menu.json`，构建时按游戏文本的规则插入断行空格，用字并入字库。编号以 Sudeki-Fix 仓库的 `src/menu_text.hpp` 为准。
