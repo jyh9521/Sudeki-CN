@@ -9,7 +9,7 @@
 | 格式 / 封包 / 字体 | [技术说明](TECHNICAL.md) |
 | 翻译 / 回填 | [中文风格](locales/zh-CN/STYLE.md)、`locales/zh-CN/catalogs/*.json`（基准数据合同 v1） |
 | 构建 / 安装 | [README](README.md)、`tools/sudeki.py`、`mod/mod.ini` |
-| 验证记录 | [PoC 001](docs/POC_001.md)、[模组 002](docs/MOD_002.md) |
+| 验证记录 | [PoC 001](docs/POC_001.md)、[模组 002](docs/MOD_002.md)、[模组 003](docs/MOD_003.md) |
 
 ## 当前约束
 

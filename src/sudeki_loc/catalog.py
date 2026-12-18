@@ -42,6 +42,8 @@ def merge(fresh: list[dict], old: dict | None) -> tuple[list[dict], dict]:
             continue
         keep = dict(o)
         keep["resource"] = e["resource"]
+        if keep["review"] == "draft":
+            keep["text_role"] = e["text_role"]
         if not keep.get("context"):
             keep["context"] = e["context"]
         if o["source_sha256"] != e["source_sha256"]:
