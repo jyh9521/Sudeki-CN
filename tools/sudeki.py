@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from sudeki_loc import catalog as cat  # noqa: E402
 from sudeki_loc import game as G  # noqa: E402
 from sudeki_loc import wrap  # noqa: E402
-from sudeki_loc.font import CjkStyle, Pdo, build_font, read_tga, write_tga  # noqa: E402
+from sudeki_loc.font import FontStyle, Pdo, build_font, preview_text, read_tga, write_tga  # noqa: E402
 from sudeki_loc.texts import SpeechFile, StringBank, UiStrings  # noqa: E402
 
 CATALOGS = ROOT / "locales" / "zh-CN" / "catalogs"
@@ -34,6 +34,7 @@ MANIFEST = ROOT / "docs" / "input-manifest.json"
 FONT_SPEC = ROOT / "locales" / "zh-CN" / "font.json"
 MENU_TEXT = ROOT / "locales" / "zh-CN" / "sudekifix-menu.json"
 MOD_DIR = "SudekiFix/mods/zh-CN"
+PLUGIN = ROOT / "build" / "plugin" / "zhcn.dll"
 MENU_INI = "sudekifix_lang.ini"  # texts of SudekiFix's own option pages
 
 # Letters, scripture and spoken placeholders outside the speech file.
@@ -205,12 +206,16 @@ def cmd_build(a) -> None:
     chars |= collect_chars(menu.values())
     chars.update(spec.get("extra_chars", ""))
     font_path = ROOT / spec["font_file"]
+    if G.sha256_file(font_path) != spec["font_sha256"]:
+        raise SystemExit(f"{spec['font_file']} is not the pinned font version")
+    if not PLUGIN.is_file():
+        raise SystemExit("run tools/build-plugin.ps1 first")
     report = {"ui": n_ui, "strings": n_str, "speech": n_sp, "menu": len(menu), "chars": len(chars), "fonts": {}}
     for name in G.FONTS:
         st = spec["styles"][name]
         pdo = Pdo.parse(fonts.get(f"{name}.PDO"))
         atlas, desc = read_tga(fonts.get(f"{name}-0.TGA"))
-        npdo, nimg, info = build_font(pdo, atlas, chars, str(font_path), CjkStyle(st["em"], st["baseline"], st["cell"]), tuple(spec["atlas_size"]))
+        npdo, nimg, info = build_font(pdo, atlas, chars, str(font_path), FontStyle(**st), tuple(spec["atlas_size"]))
         if info["unsupported"]:
             raise SystemExit(f"{name}: characters with no glyph rule: {''.join(info['unsupported'])!r}")
         fonts.put(f"{name}.PDO", npdo.build())
@@ -218,6 +223,7 @@ def cmd_build(a) -> None:
         report["fonts"][name] = info
         if a.preview:
             nimg.crop((0, 0, nimg.width, min(nimg.height, info["used_height"] + 4))).save(out / f"preview-{name}.png")
+            preview_text(npdo, nimg).save(out / f"sample-{name}.png")
 
     # SudekiFix mod layout: files mirror the game folder
     mod = out / MOD_DIR
@@ -228,7 +234,9 @@ def cmd_build(a) -> None:
     (mod / G.SPEECH_EN).write_bytes(sf.build())
     shutil.copyfile(ROOT / "mod" / "mod.ini", mod / "mod.ini")
     (mod / MENU_INI).write_bytes(menu_ini(menu))
-    files = ["mod.ini", MENU_INI, G.FONTS_BAF, G.SPEECH_EN]
+    shutil.copyfile(PLUGIN, mod / PLUGIN.name)
+    shutil.copyfile(ROOT / spec["license_file"], mod / "FONT-LICENSE.txt")
+    files = ["mod.ini", PLUGIN.name, "FONT-LICENSE.txt", MENU_INI, G.FONTS_BAF, G.SPEECH_EN]
     sums = [f"{G.sha256_file(mod / rel)}  {MOD_DIR}/{rel}" for rel in files]
     (out / "SHA256SUMS.txt").write_text("\n".join(sums) + "\n", encoding="utf-8", newline="\n")
     (out / "build-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

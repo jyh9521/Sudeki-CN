@@ -17,10 +17,11 @@ pages), so every glyph must sit on one texture.
 """
 from __future__ import annotations
 
+import math
 import struct
 from dataclasses import dataclass, replace
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 GLYPH = struct.Struct("<HBBHHBBbbBb")
 
@@ -90,34 +91,34 @@ def write_tga(im: Image.Image, desc: int) -> bytes:
 
 
 # ---------------------------------------------------------------- builder
-@dataclass(frozen=True)
-class CjkStyle:
-    em: int  # CJK em size at atlas scale, even
-    baseline: int  # baseline row inside the cell
-    cell: int  # cell height (glyph h)
-
-
+# Texels per PDO unit. The engine samples a 2*(w//2) x 2*(h//2) rectangle, so
+# stock fonts have one texel per unit. The mod's plugin (plugin/zhcn.cpp)
+# doubles that rectangle, which lets the atlas hold twice the detail while
+# w, h and the bearings, and therefore the layout, keep their meaning.
+DENSITY = 2
+GRID = 2 * DENSITY  # the engine halves the units, so boxes are even-sized
 SUPERSAMPLE = 4
-FILL = 234
-OUTLINE = 32
+GAP = 1  # texels between atlas boxes
+OUTLINE_RGB = (26, 22, 30)
+SAMPLE = (
+    "塔尔：公主，哈斯基利亚的光明水晶正在衰弱。",
+    "“泰苏在上！”布琪握紧利爪，“跟我来……”——",
+    "灵魂一击\u00a0技能攻击\u00a0120\u00a0HP\u00a0340/SP\u00a095\u00a0Lv.12",
+    "万灵药：恢复全部生命值，并解除中毒、诅咒与缓慢。",
+    "Windows\u00a0Guten\u00a0Tag\u00a0SPACE\u00a0LCTRL\u00a01920x1080\u00a0Mk.XIV",
+)
 
 
-def render_cjk(font: ImageFont.FreeTypeFont, ch: str, st: CjkStyle) -> Image.Image:
-    """Render one glyph in the original look: light fill, 1px dark outline,
-    binary alpha (the shipped atlases use only alpha 0/255)."""
-    w = st.em + 2
-    scale = SUPERSAMPLE
-    big = Image.new("L", (w * scale, st.cell * scale), 0)
-    ImageDraw.Draw(big).text((scale, st.baseline * scale), ch, font=font, fill=255, anchor="ls")
-    cov = big.resize((w, st.cell), Image.Resampling.BOX)
-    solid = cov.point(lambda v: 255 if v >= 90 else 0)
-    ring = solid.filter(ImageFilter.MaxFilter(3))
-    tone = cov.point(lambda v: OUTLINE + (FILL - OUTLINE) * min(v, 200) // 200)
-    rgb = Image.merge("RGB", (tone, tone, tone))
-    out = Image.new("RGBA", (w, st.cell), (0, 0, 0, 0))
-    out.paste(Image.new("RGBA", (w, st.cell), (OUTLINE, OUTLINE, OUTLINE, 255)), mask=ring)
-    out.paste(rgb, mask=solid)
-    return out
+@dataclass(frozen=True)
+class FontStyle:
+    em: int  # em size in PDO units, even
+    baseline: int  # baseline row inside the cell
+    cell: int  # cell height (glyph h of the stock font)
+    outline: float = 2.0  # outline width in texels
+    embolden: float = 0.3  # extra stroke weight in texels
+    side: float = 0.05  # side bearing of proportional Latin letters, in em
+    fill_top: int = 255
+    fill_bottom: int = 222
 
 
 def is_wide(ch: str) -> bool:
@@ -131,60 +132,139 @@ def is_wide(ch: str) -> bool:
     )
 
 
-def build_font(
-    pdo: Pdo,
-    atlas: Image.Image,
-    chars: set[str],
-    font_path: str,
-    st: CjkStyle,
-    size: tuple[int, int] = (2048, 2048),
-    zero_space: bool = True,
-) -> tuple[Pdo, Image.Image, dict]:
-    """Return a new single-page font with the original Latin glyphs plus
-    ``chars`` rendered from ``font_path``.
+def _even(v: float) -> int:
+    return 2 * round(v / 2)
 
-    With ``zero_space`` the U+0020 glyph gets zero advance so the engine's
-    space-only line breaker can wrap CJK text at inserted spaces; U+00A0
-    takes the original space metrics for visible spaces.
+
+def render(face: ImageFont.FreeTypeFont, ch: str, st: FontStyle) -> tuple[Glyph, Image.Image]:
+    """Render one character: light fill with a slight vertical gradient and a
+    soft dark outline, smooth alpha. Boxes are trimmed to the ink; the bottom
+    edge stays on the cell bottom because the engine aligns glyphs there."""
+    S = SUPERSAMPLE
+    em = st.em * DENSITY * S
+    adv = face.getlength(ch)
+    # getbbox() of the font spans the whole advance; measure the ink instead
+    probe = Image.new("L", (2 * em, 2 * em), 0)
+    ImageDraw.Draw(probe).text((em // 2, em * 3 // 2), ch, font=face, fill=255, anchor="ls")
+    ink_box = probe.getbbox()
+    if ink_box is None:
+        units = _even(adv / S / DENSITY)
+        return Glyph(ord(ch), 0, 0, 0, 0, 2, 2, 0, 0, 4, units - 2), Image.new("RGBA", (GRID, GRID))
+    l, r = ink_box[0] - em // 2, ink_box[2] - em // 2
+    t, b = ink_box[1] - em * 3 // 2, ink_box[3] - em * 3 // 2
+    shift = 0.0
+    if not is_wide(ch) and not ch.isdigit():  # the font's Latin is monospaced
+        side = st.side * em
+        shift = side - l
+        adv = (r - l) + 2 * side
+    margin = st.outline + 0.5
+    x0 = math.floor(((l + shift) / S - margin) / GRID) * GRID
+    x1 = math.ceil(((r + shift) / S + margin) / GRID) * GRID
+    bottom = (st.cell - st.baseline) * DENSITY
+    # A few symbols and stacked accents do not fit the stock cell: nudge them.
+    up = max(b / S + margin - bottom, 0.0)
+    y0 = bottom - math.ceil((bottom - (t / S - up - margin)) / GRID) * GRID
+    top_limit = bottom - st.cell * DENSITY
+    if y0 < top_limit:
+        if is_wide(ch):
+            raise ValueError(f"{ch!r} does not fit the cell")
+        y0 = top_limit
+    w, h = x1 - x0, bottom - y0
+    big = (w * S, h * S)
+    org = (shift - x0 * S, (-y0 - up) * S)
+
+    def mask(stroke: float) -> Image.Image:
+        m = Image.new("L", big, 0)
+        ImageDraw.Draw(m).text(org, ch, font=face, fill=255, anchor="ls", stroke_width=stroke)
+        return m
+
+    ink = mask(st.embolden * S).resize((w, h), Image.Resampling.BOX)
+    ring = mask(st.outline * S).filter(ImageFilter.GaussianBlur(S * 0.5)).resize((w, h), Image.Resampling.BOX)
+    grad = Image.new("L", (1, h))
+    top, base = -0.88 * st.em * DENSITY, 0.12 * st.em * DENSITY
+    for y in range(h):
+        k = min(max((y0 + y - top) / (base - top), 0.0), 1.0)
+        grad.putpixel((0, y), round(st.fill_top + (st.fill_bottom - st.fill_top) * k))
+    grad = grad.resize((w, h))
+    out = Image.new("RGB", (w, h), OUTLINE_RGB)
+    out.paste(Image.merge("RGB", (grad, grad, grad)), mask=ink)
+    out.putalpha(ImageChops.lighter(ink, ring))
+    bu, wu = x0 // DENSITY, w // DENSITY
+    total = _even(adv / S / DENSITY)
+    return Glyph(ord(ch), 0, 0, 0, 0, wu, h // DENSITY, 0, bu, wu + 2, total - wu - bu), out
+
+
+def build_font(
+    pdo: Pdo, atlas: Image.Image, chars: set[str], font_path: str, st: FontStyle, size: tuple[int, int]
+) -> tuple[Pdo, Image.Image, dict]:
+    """Return a new single-page font: the stock Latin letters and
+    punctuation plus ``chars``, all drawn from ``font_path``. Stock glyphs the font lacks are enlarged.
+
+    U+0020 gets zero advance so the engine's space-only line breaker can wrap
+    CJK text at inserted spaces; U+00A0 is the visible space.
     """
-    face = ImageFont.truetype(font_path, st.em * SUPERSAMPLE)
-    have = {g.char for g in pdo.glyphs}
-    new_chars = sorted(c for c in chars if ord(c) not in have and ord(c) > 0x20)
+    from fontTools.ttLib import TTFont
+
+    face = ImageFont.truetype(font_path, st.em * DENSITY * SUPERSAMPLE)
+    cmap = TTFont(font_path, lazy=True).getBestCmap()
+    stock = {g.char: g for g in pdo.glyphs}
+    # Greek, Cyrillic and mathematical signs of the stock font are not used.
+    latin = {o for o in stock if o < 0x180 or 0x2000 <= o < 0x2200}
+    wanted = latin | {ord(c) for c in chars if ord(c) > 0x20} | {0x20, 0xA0}
     cells: list[tuple[Glyph, Image.Image]] = []
-    space = next(g for g in pdo.glyphs if g.char == 0x20)
-    for g in pdo.glyphs:
-        img = atlas.crop((g.x, g.y, g.x + g.w, g.y + g.h))
-        if g.char == 0x20 and zero_space:
-            cells.append((replace(g, w=0, b=0, c=2, d=0), Image.new("RGBA", (2, 2))))
-            continue
-        cells.append((g, img))
-    if zero_space and 0xA0 not in have:
-        cells.append((replace(space, char=0xA0), atlas.crop((space.x, space.y, space.x + space.w, space.y + space.h))))
-    missing = []
-    for ch in new_chars:
-        if not is_wide(ch):
-            missing.append(ch)
-            continue
-        img = render_cjk(face, ch, st)
-        w = img.width
-        cells.append((Glyph(ord(ch), 0, 0, 0, 0, w, st.cell, 0, 0, w + 2, st.em - w), img))
-    # row packer
+    missing, kept = [], []
+    for o in sorted(wanted):
+        if o == 0x20:
+            cells.append((Glyph(0x20, 0, 0, 0, 0, 2, 2, 0, 0, 4, -2), Image.new("RGBA", (GRID, GRID))))
+        elif o == 0xA0:
+            units = _even(st.em * 0.3)
+            cells.append((Glyph(0xA0, 0, 0, 0, 0, 2, 2, 0, 0, 4, units - 2), Image.new("RGBA", (GRID, GRID))))
+        elif o in cmap:
+            cells.append(render(face, chr(o), st))
+        elif o in stock:
+            g = stock[o]
+            img = atlas.crop((g.x, g.y, g.x + g.w, g.y + g.h))
+            cells.append((g, img.resize((max(g.w * DENSITY, 1), max(g.h * DENSITY, 1)), Image.Resampling.BICUBIC)))
+            kept.append(chr(o))
+        else:
+            missing.append(chr(o))
+    # shelf packer, tallest first
     W, H = size
-    out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    x = y = 2
+    out = Image.new("RGBA", (W, H), (*OUTLINE_RGB, 0))
+    x = y = GAP
     row_h = 0
     placed = []
-    for g, img in cells:
-        gw, gh = max(img.width, 1), max(img.height, 1)
-        if x + gw + 2 > W:
-            x, y = 2, y + row_h + 2
+    for g, img in sorted(cells, key=lambda c: (-c[1].height, c[0].char)):
+        if x + img.width + GAP > W:
+            x, y = GAP, y + row_h + GAP
             row_h = 0
-        if y + gh + 2 > H:
+        if y + img.height + GAP > H:
             raise ValueError(f"atlas {W}x{H} full after {len(placed)} glyphs")
         out.paste(img, (x, y))
         placed.append(replace(g, x=x, y=y, page=0))
-        x += gw + 2
-        row_h = max(row_h, gh)
+        x += img.width + GAP
+        row_h = max(row_h, img.height)
     placed.sort(key=lambda g: g.char)
-    info = {"glyphs": len(placed), "added": len(new_chars) - len(missing), "unsupported": missing, "used_height": y + row_h}
-    return Pdo(pdo.head, pdo.kerning, placed, pdo.tail4), out, info
+    info = {"glyphs": len(placed), "stock_kept": "".join(kept), "unsupported": missing, "used_height": y + row_h}
+    # The stock kerning pairs belong to Verdana; keep the table, zero its values.
+    kern = b"".join(pdo.kerning[i:i + 4] + b"\0\0" for i in range(0, len(pdo.kerning), 6))
+    return Pdo(pdo.head, kern, placed, pdo.tail4), out, info
+
+
+def preview_text(pdo: Pdo, atlas: Image.Image, lines: tuple[str, ...] = SAMPLE, scale: float = 4.5) -> Image.Image:
+    """Lay text out with the engine's rules: units are halved, the pen moves by
+    w + b + d, and the box is drawn at pen + b. 4.5 is a 2160-line screen."""
+    glyphs = {g.char: g for g in pdo.glyphs}
+    line = round(max(g.h for g in pdo.glyphs) // 2 * scale)
+    im = Image.new("RGBA", (1600, line * len(lines) + 20), (64, 88, 124, 255))
+    for n, text in enumerate(lines):
+        pen, bottom = 12.0, 10 + line * (n + 1)
+        for ch in text:
+            g = glyphs[ord(ch)]
+            w, h, b, d = g.w // 2, g.h // 2, int(g.b / 2), int(g.d / 2)
+            if w and h:
+                box = atlas.crop((g.x, g.y, g.x + w * GRID, g.y + h * GRID))
+                box = box.resize((max(round(w * scale), 1), max(round(h * scale), 1)), Image.Resampling.BILINEAR)
+                im.alpha_composite(box, (max(round(pen + b * scale), 0), bottom - box.height))
+            pen += (w + b + d) * scale
+    return im

@@ -1,0 +1,3116 @@
+{
+ "schema": 1,
+ "locale": "zh-CN",
+ "entries": [
+  {
+   "source": "'Nuts'",
+   "preferred": "“纳茨”",
+   "category": "person"
+  },
+  {
+   "source": "Abraham Mookie",
+   "preferred": "亚伯拉罕·穆基",
+   "category": "person"
+  },
+  {
+   "source": "Ailish",
+   "preferred": "艾丽什",
+   "category": "person"
+  },
+  {
+   "source": "Aklorian",
+   "preferred": "阿克洛里亚",
+   "category": "person",
+   "note": "民族名，指人时用“阿克洛里亚人”"
+  },
+  {
+   "source": "Akryl",
+   "preferred": "阿克里尔",
+   "category": "person"
+  },
+  {
+   "source": "Albers Annaby",
+   "preferred": "阿尔伯斯·安纳比",
+   "category": "person"
+  },
+  {
+   "source": "Albert Spirt",
+   "preferred": "阿尔伯特·斯珀特",
+   "category": "person"
+  },
+  {
+   "source": "Albert Woolly",
+   "preferred": "阿尔伯特·伍利",
+   "category": "person"
+  },
+  {
+   "source": "Alexine",
+   "preferred": "亚历克辛",
+   "category": "person"
+  },
+  {
+   "source": "Alfred Trell",
+   "preferred": "阿尔弗雷德·特雷尔",
+   "category": "person"
+  },
+  {
+   "source": "Amelia Estdale",
+   "preferred": "阿米莉亚·埃斯特代尔",
+   "category": "person"
+  },
+  {
+   "source": "Antoine",
+   "preferred": "安托万",
+   "category": "person"
+  },
+  {
+   "source": "Arlo",
+   "preferred": "阿洛",
+   "category": "person"
+  },
+  {
+   "source": "Asilas the Woluf",
+   "preferred": "沃鲁夫阿西拉斯",
+   "category": "person"
+  },
+  {
+   "source": "Athlos",
+   "preferred": "阿索斯",
+   "category": "person"
+  },
+  {
+   "source": "Avent",
+   "preferred": "阿文特",
+   "category": "person"
+  },
+  {
+   "source": "Azgarth",
+   "preferred": "阿兹加斯",
+   "category": "person"
+  },
+  {
+   "source": "Azzy",
+   "preferred": "阿齐",
+   "category": "person"
+  },
+  {
+   "source": "Babbage Lumpson",
+   "preferred": "巴贝奇·朗普森",
+   "category": "person"
+  },
+  {
+   "source": "Balor",
+   "preferred": "巴洛尔",
+   "category": "person"
+  },
+  {
+   "source": "Balum",
+   "preferred": "巴勒姆",
+   "category": "person"
+  },
+  {
+   "source": "Ben Jeeter",
+   "preferred": "本·吉特",
+   "category": "person"
+  },
+  {
+   "source": "Benny Looney",
+   "preferred": "本尼·卢尼",
+   "category": "person"
+  },
+  {
+   "source": "Bert Hurley",
+   "preferred": "伯特·赫尔利",
+   "category": "person"
+  },
+  {
+   "source": "Bert Savage",
+   "preferred": "伯特·萨维奇",
+   "category": "person"
+  },
+  {
+   "source": "Bill Wolem",
+   "preferred": "比尔·沃勒姆",
+   "category": "person"
+  },
+  {
+   "source": "Birdo Walters",
+   "preferred": "伯多·沃尔特斯",
+   "category": "person"
+  },
+  {
+   "source": "Bob Vogel",
+   "preferred": "鲍勃·沃格尔",
+   "category": "person"
+  },
+  {
+   "source": "Brace",
+   "preferred": "布雷斯",
+   "category": "person",
+   "allow": [
+    "准备好"
+   ]
+  },
+  {
+   "source": "Buki",
+   "preferred": "布琪",
+   "category": "person"
+  },
+  {
+   "source": "Bunny",
+   "preferred": "邦尼",
+   "category": "person"
+  },
+  {
+   "source": "Cafu",
+   "preferred": "卡夫",
+   "category": "person"
+  },
+  {
+   "source": "Campos",
+   "preferred": "坎波斯",
+   "category": "person"
+  },
+  {
+   "source": "Caprine",
+   "preferred": "卡普林",
+   "category": "person"
+  },
+  {
+   "source": "Carlos",
+   "preferred": "卡洛斯",
+   "category": "person"
+  },
+  {
+   "source": "Carlos Wasmuth",
+   "preferred": "卡洛斯·瓦斯穆特",
+   "category": "person"
+  },
+  {
+   "source": "Carrick Lore",
+   "preferred": "卡里克·洛尔",
+   "category": "person"
+  },
+  {
+   "source": "Caspin",
+   "preferred": "卡斯平",
+   "category": "person"
+  },
+  {
+   "source": "Charles Estdale",
+   "preferred": "查尔斯·埃斯特代尔",
+   "category": "person"
+  },
+  {
+   "source": "Chester Sweeney",
+   "preferred": "切斯特·斯威尼",
+   "category": "person"
+  },
+  {
+   "source": "Chip Navarro",
+   "preferred": "奇普·纳瓦罗",
+   "category": "person"
+  },
+  {
+   "source": "Clevis",
+   "preferred": "克莱维斯",
+   "category": "person"
+  },
+  {
+   "source": "Clyde Muggin",
+   "preferred": "克莱德·马金",
+   "category": "person"
+  },
+  {
+   "source": "Coops",
+   "preferred": "库普斯",
+   "category": "person"
+  },
+  {
+   "source": "Cyrus Deep",
+   "preferred": "赛勒斯·迪普",
+   "category": "person"
+  },
+  {
+   "source": "Danny A",
+   "preferred": "丹尼·A",
+   "category": "person"
+  },
+  {
+   "source": "Deco",
+   "preferred": "德科",
+   "category": "person"
+  },
+  {
+   "source": "Densi",
+   "preferred": "丹西",
+   "category": "person"
+  },
+  {
+   "source": "Derrin Pacey",
+   "preferred": "德林·佩西",
+   "category": "person"
+  },
+  {
+   "source": "Dervin Brashill",
+   "preferred": "德温·布拉希尔",
+   "category": "person"
+  },
+  {
+   "source": "Domingo Grimm",
+   "preferred": "多明戈·格里姆",
+   "category": "person"
+  },
+  {
+   "source": "Dondo Samlin",
+   "preferred": "东多·萨姆林",
+   "category": "person"
+  },
+  {
+   "source": "Douglas Graves",
+   "preferred": "道格拉斯·格雷夫斯",
+   "category": "person"
+  },
+  {
+   "source": "Dr Brace",
+   "preferred": "布雷斯博士",
+   "category": "person"
+  },
+  {
+   "source": "Drizz",
+   "preferred": "德里兹",
+   "category": "person"
+  },
+  {
+   "source": "Dudley Harpin",
+   "preferred": "达德利·哈平",
+   "category": "person"
+  },
+  {
+   "source": "Edward Golightly",
+   "preferred": "爱德华·戈莱特利",
+   "category": "person"
+  },
+  {
+   "source": "Edward Wearly",
+   "preferred": "爱德华·韦尔利",
+   "category": "person"
+  },
+  {
+   "source": "Elco",
+   "preferred": "艾尔科",
+   "category": "person"
+  },
+  {
+   "source": "Elmer Brace",
+   "preferred": "埃尔默·布雷斯",
+   "category": "person"
+  },
+  {
+   "source": "Elvis Wu",
+   "preferred": "埃尔维斯·吴",
+   "category": "person"
+  },
+  {
+   "source": "Emily Rankin",
+   "preferred": "埃米莉·兰金",
+   "category": "person"
+  },
+  {
+   "source": "Emyn Sunn",
+   "preferred": "埃明·桑",
+   "category": "person"
+  },
+  {
+   "source": "Erik Jave",
+   "preferred": "埃里克·贾夫",
+   "category": "person"
+  },
+  {
+   "source": "Erpil",
+   "preferred": "厄皮尔",
+   "category": "person"
+  },
+  {
+   "source": "Esser Casser",
+   "preferred": "埃瑟·卡瑟",
+   "category": "person"
+  },
+  {
+   "source": "Farex Lore",
+   "preferred": "法雷克斯·洛尔",
+   "category": "person"
+  },
+  {
+   "source": "Farmer Nolan",
+   "preferred": "农夫诺兰",
+   "category": "person"
+  },
+  {
+   "source": "Fatty Davis",
+   "preferred": "胖子戴维斯",
+   "category": "person"
+  },
+  {
+   "source": "Fender Freebody",
+   "preferred": "芬德·弗里博迪",
+   "category": "person"
+  },
+  {
+   "source": "Finbar",
+   "preferred": "芬巴",
+   "category": "person"
+  },
+  {
+   "source": "Flara",
+   "preferred": "弗拉拉",
+   "category": "person"
+  },
+  {
+   "source": "Flibby",
+   "preferred": "弗利比",
+   "category": "person"
+  },
+  {
+   "source": "Fomo",
+   "preferred": "福莫",
+   "category": "person"
+  },
+  {
+   "source": "Frank Xavier",
+   "preferred": "弗兰克·泽维尔",
+   "category": "person"
+  },
+  {
+   "source": "Fred Domingo",
+   "preferred": "弗雷德·多明戈",
+   "category": "person"
+  },
+  {
+   "source": "Fume",
+   "preferred": "弗姆",
+   "category": "person"
+  },
+  {
+   "source": "Gabriel",
+   "preferred": "加布里埃尔",
+   "category": "person"
+  },
+  {
+   "source": "Galex",
+   "preferred": "加莱克斯",
+   "category": "person"
+  },
+  {
+   "source": "George Pendragon",
+   "preferred": "乔治·潘德拉贡",
+   "category": "person"
+  },
+  {
+   "source": "Geren",
+   "preferred": "杰伦",
+   "category": "person"
+  },
+  {
+   "source": "Gerrit",
+   "preferred": "格里特",
+   "category": "person"
+  },
+  {
+   "source": "Ghara",
+   "preferred": "加拉",
+   "category": "person"
+  },
+  {
+   "source": "Gobbit Bluehammer",
+   "preferred": "戈比特·蓝锤",
+   "category": "person"
+  },
+  {
+   "source": "Goreg Duvall",
+   "preferred": "戈雷格·杜瓦尔",
+   "category": "person"
+  },
+  {
+   "source": "Gottgetreu",
+   "preferred": "戈特格特罗伊",
+   "category": "person"
+  },
+  {
+   "source": "Greco",
+   "preferred": "格雷科",
+   "category": "person"
+  },
+  {
+   "source": "Grenfyl",
+   "preferred": "格伦菲尔",
+   "category": "person"
+  },
+  {
+   "source": "Hagren",
+   "preferred": "哈格伦",
+   "category": "person"
+  },
+  {
+   "source": "Hambos",
+   "preferred": "汉博斯",
+   "category": "person"
+  },
+  {
+   "source": "Hamish Fissle",
+   "preferred": "哈米什·菲斯尔",
+   "category": "person"
+  },
+  {
+   "source": "Happlen",
+   "preferred": "哈普伦",
+   "category": "person"
+  },
+  {
+   "source": "Harry Bounds",
+   "preferred": "哈里·邦兹",
+   "category": "person"
+  },
+  {
+   "source": "Hayton",
+   "preferred": "海顿",
+   "category": "person"
+  },
+  {
+   "source": "Heart",
+   "preferred": "哈特",
+   "category": "person",
+   "allow": [
+    "心"
+   ]
+  },
+  {
+   "source": "Heigou",
+   "preferred": "赫古",
+   "category": "person"
+  },
+  {
+   "source": "Henry",
+   "preferred": "亨利",
+   "category": "person"
+  },
+  {
+   "source": "Hexam",
+   "preferred": "赫克萨姆",
+   "category": "person"
+  },
+  {
+   "source": "Hodds",
+   "preferred": "霍兹",
+   "category": "person"
+  },
+  {
+   "source": "Horatio Deal",
+   "preferred": "霍雷肖·迪尔",
+   "category": "person"
+  },
+  {
+   "source": "Huckerby Slim",
+   "preferred": "瘦子哈克比",
+   "category": "person"
+  },
+  {
+   "source": "Hugo Furst",
+   "preferred": "雨果·弗斯特",
+   "category": "person"
+  },
+  {
+   "source": "Igor",
+   "preferred": "伊戈尔",
+   "category": "person"
+  },
+  {
+   "source": "Jared Mosely",
+   "preferred": "贾里德·莫斯利",
+   "category": "person"
+  },
+  {
+   "source": "Jim",
+   "preferred": "吉姆",
+   "category": "person"
+  },
+  {
+   "source": "Jurgen",
+   "preferred": "尤尔根",
+   "category": "person"
+  },
+  {
+   "source": "Kalluzah-Rah",
+   "preferred": "卡鲁扎拉",
+   "category": "person"
+  },
+  {
+   "source": "Kamo",
+   "preferred": "卡莫",
+   "category": "person"
+  },
+  {
+   "source": "Karim Avit",
+   "preferred": "卡里姆·阿维特",
+   "category": "person"
+  },
+  {
+   "source": "Kariston",
+   "preferred": "卡里斯顿",
+   "category": "person"
+  },
+  {
+   "source": "Kazel",
+   "preferred": "卡泽尔",
+   "category": "person"
+  },
+  {
+   "source": "Keeble",
+   "preferred": "基布尔",
+   "category": "person"
+  },
+  {
+   "source": "Keeble K621",
+   "preferred": "基布尔 K621",
+   "category": "person"
+  },
+  {
+   "source": "Kerfin Hall",
+   "preferred": "科芬·霍尔",
+   "category": "person"
+  },
+  {
+   "source": "Khoul",
+   "preferred": "库尔",
+   "category": "person"
+  },
+  {
+   "source": "Kilk",
+   "preferred": "基尔克",
+   "category": "person"
+  },
+  {
+   "source": "Kirklin-Rah",
+   "preferred": "柯克林拉",
+   "category": "person"
+  },
+  {
+   "source": "Koof",
+   "preferred": "库夫",
+   "category": "person"
+  },
+  {
+   "source": "Krenn",
+   "preferred": "克伦",
+   "category": "person"
+  },
+  {
+   "source": "Kweeg",
+   "preferred": "奎格",
+   "category": "person"
+  },
+  {
+   "source": "Lamper",
+   "preferred": "兰珀",
+   "category": "person"
+  },
+  {
+   "source": "Lardi",
+   "preferred": "拉迪",
+   "category": "person"
+  },
+  {
+   "source": "Larry Shurt",
+   "preferred": "拉里·舍特",
+   "category": "person"
+  },
+  {
+   "source": "Lebius",
+   "preferred": "勒比乌斯",
+   "category": "person"
+  },
+  {
+   "source": "Leo Zamora",
+   "preferred": "利奥·萨莫拉",
+   "category": "person"
+  },
+  {
+   "source": "Letchko",
+   "preferred": "莱奇科",
+   "category": "person"
+  },
+  {
+   "source": "Lewgart Stin",
+   "preferred": "卢加特·斯廷",
+   "category": "person"
+  },
+  {
+   "source": "Lex Frogg",
+   "preferred": "莱克斯·弗罗格",
+   "category": "person"
+  },
+  {
+   "source": "Lexie Lala",
+   "preferred": "莱克西·拉拉",
+   "category": "person"
+  },
+  {
+   "source": "Louis Brett",
+   "preferred": "路易斯·布雷特",
+   "category": "person"
+  },
+  {
+   "source": "Louis Samlin",
+   "preferred": "路易斯·萨姆林",
+   "category": "person"
+  },
+  {
+   "source": "Lusica",
+   "preferred": "露西卡",
+   "category": "person"
+  },
+  {
+   "source": "Luther Major",
+   "preferred": "路德·梅杰",
+   "category": "person"
+  },
+  {
+   "source": "Mafu",
+   "preferred": "马福",
+   "category": "person"
+  },
+  {
+   "source": "Malik",
+   "preferred": "马利克",
+   "category": "person"
+  },
+  {
+   "source": "Mandrik",
+   "preferred": "曼德里克",
+   "category": "person"
+  },
+  {
+   "source": "Maomao Wong",
+   "preferred": "毛毛·王",
+   "category": "person"
+  },
+  {
+   "source": "Marcel Mao",
+   "preferred": "马塞尔·毛",
+   "category": "person"
+  },
+  {
+   "source": "Mardo",
+   "preferred": "马尔多",
+   "category": "person"
+  },
+  {
+   "source": "Mardy Farr",
+   "preferred": "马迪·法尔",
+   "category": "person"
+  },
+  {
+   "source": "Martin Finchey",
+   "preferred": "马丁·芬奇",
+   "category": "person"
+  },
+  {
+   "source": "Mat",
+   "preferred": "马特",
+   "category": "person"
+  },
+  {
+   "source": "Max Peacock",
+   "preferred": "马克斯·皮科克",
+   "category": "person"
+  },
+  {
+   "source": "Merther",
+   "preferred": "默瑟",
+   "category": "person"
+  },
+  {
+   "source": "Michael Lyhane",
+   "preferred": "迈克尔·莱恩",
+   "category": "person"
+  },
+  {
+   "source": "Miko",
+   "preferred": "米科",
+   "category": "person"
+  },
+  {
+   "source": "Milly Lupa",
+   "preferred": "米莉·卢帕",
+   "category": "person"
+  },
+  {
+   "source": "Milo Buck",
+   "preferred": "米洛·巴克",
+   "category": "person"
+  },
+  {
+   "source": "Mini Samlin",
+   "preferred": "小萨姆林",
+   "category": "person"
+  },
+  {
+   "source": "Miriam Mewsley",
+   "preferred": "米丽娅姆·缪斯利",
+   "category": "person"
+  },
+  {
+   "source": "Morgut",
+   "preferred": "莫古特",
+   "category": "person"
+  },
+  {
+   "source": "MungoMofo",
+   "preferred": "芒戈·莫福",
+   "category": "person"
+  },
+  {
+   "source": "Nana",
+   "preferred": "娜娜",
+   "category": "person"
+  },
+  {
+   "source": "Nassaria",
+   "preferred": "纳萨莉亚",
+   "category": "person"
+  },
+  {
+   "source": "Nico",
+   "preferred": "尼科",
+   "category": "person"
+  },
+  {
+   "source": "Nikini",
+   "preferred": "妮基妮",
+   "category": "person"
+  },
+  {
+   "source": "Olaf",
+   "preferred": "奥拉夫",
+   "category": "person"
+  },
+  {
+   "source": "Olivitess",
+   "preferred": "奥丽薇泰丝",
+   "category": "person"
+  },
+  {
+   "source": "Ollie Shook",
+   "preferred": "奥利·舒克",
+   "category": "person"
+  },
+  {
+   "source": "Opal",
+   "preferred": "奥帕尔",
+   "category": "person"
+  },
+  {
+   "source": "Orlo Fry",
+   "preferred": "奥洛·弗赖",
+   "category": "person"
+  },
+  {
+   "source": "Otis Dodge",
+   "preferred": "奥蒂斯·道奇",
+   "category": "person"
+  },
+  {
+   "source": "Peader",
+   "preferred": "皮德",
+   "category": "person"
+  },
+  {
+   "source": "Pipal",
+   "preferred": "皮帕尔",
+   "category": "person"
+  },
+  {
+   "source": "Pitt",
+   "preferred": "皮特",
+   "category": "person"
+  },
+  {
+   "source": "Porkin Binsce",
+   "preferred": "波金·宾斯",
+   "category": "person"
+  },
+  {
+   "source": "Pugley Popp",
+   "preferred": "帕格利·波普",
+   "category": "person"
+  },
+  {
+   "source": "Queen Ghara",
+   "preferred": "加拉女王",
+   "category": "person"
+  },
+  {
+   "source": "Quincy Snyder",
+   "preferred": "昆西·斯奈德",
+   "category": "person"
+  },
+  {
+   "source": "Raku-Li",
+   "preferred": "拉库利",
+   "category": "person"
+  },
+  {
+   "source": "Ralph Geren",
+   "preferred": "拉尔夫·杰伦",
+   "category": "person"
+  },
+  {
+   "source": "Randy Burnett",
+   "preferred": "兰迪·伯内特",
+   "category": "person"
+  },
+  {
+   "source": "Rast",
+   "preferred": "拉斯特",
+   "category": "person"
+  },
+  {
+   "source": "Ravyl Xsinc",
+   "preferred": "拉维尔·辛斯克",
+   "category": "person"
+  },
+  {
+   "source": "Reddish",
+   "preferred": "雷迪什",
+   "category": "person"
+  },
+  {
+   "source": "Remi",
+   "preferred": "蕾米",
+   "category": "person"
+  },
+  {
+   "source": "Ricardo Leys",
+   "preferred": "里卡多·莱斯",
+   "category": "person"
+  },
+  {
+   "source": "Ricky Rundell",
+   "preferred": "里基·朗德尔",
+   "category": "person"
+  },
+  {
+   "source": "Riklak",
+   "preferred": "里克拉克",
+   "category": "person"
+  },
+  {
+   "source": "Roland Arthur",
+   "preferred": "罗兰·阿瑟",
+   "category": "person"
+  },
+  {
+   "source": "Roscoe Wiley",
+   "preferred": "罗斯科·怀利",
+   "category": "person"
+  },
+  {
+   "source": "Russell Lucey",
+   "preferred": "拉塞尔·卢西",
+   "category": "person"
+  },
+  {
+   "source": "Saffi",
+   "preferred": "萨菲",
+   "category": "person"
+  },
+  {
+   "source": "Samuel Mewsley",
+   "preferred": "塞缪尔·缪斯利",
+   "category": "person"
+  },
+  {
+   "source": "Sasan Miko",
+   "preferred": "萨珊·米科",
+   "category": "person"
+  },
+  {
+   "source": "Seymour Freeks",
+   "preferred": "西摩·弗里克斯",
+   "category": "person"
+  },
+  {
+   "source": "Shadani",
+   "preferred": "沙达尼",
+   "category": "person",
+   "note": "民族名"
+  },
+  {
+   "source": "Shakesby",
+   "preferred": "谢克斯比",
+   "category": "person"
+  },
+  {
+   "source": "Sherra",
+   "preferred": "谢拉",
+   "category": "person"
+  },
+  {
+   "source": "Sherry",
+   "preferred": "雪莉",
+   "category": "person"
+  },
+  {
+   "source": "Simmunz",
+   "preferred": "西蒙兹",
+   "category": "person"
+  },
+  {
+   "source": "Simon Arnold",
+   "preferred": "西蒙·阿诺德",
+   "category": "person"
+  },
+  {
+   "source": "Simon Fretwell",
+   "preferred": "西蒙·弗雷特韦尔",
+   "category": "person"
+  },
+  {
+   "source": "Stanton Rosso",
+   "preferred": "斯坦顿·罗索",
+   "category": "person"
+  },
+  {
+   "source": "Stix",
+   "preferred": "斯蒂克斯",
+   "category": "person"
+  },
+  {
+   "source": "Sunder-Rah",
+   "preferred": "桑达拉",
+   "category": "person"
+  },
+  {
+   "source": "Sunny",
+   "preferred": "桑尼",
+   "category": "person"
+  },
+  {
+   "source": "Tal",
+   "preferred": "塔尔",
+   "category": "person"
+  },
+  {
+   "source": "Talos",
+   "preferred": "塔洛斯",
+   "category": "person"
+  },
+  {
+   "source": "Tamista",
+   "preferred": "塔米丝塔",
+   "category": "person"
+  },
+  {
+   "source": "Taren",
+   "preferred": "塔伦",
+   "category": "person"
+  },
+  {
+   "source": "Teebor",
+   "preferred": "提博",
+   "category": "person"
+  },
+  {
+   "source": "Tempol",
+   "preferred": "坦波尔",
+   "category": "person"
+  },
+  {
+   "source": "Tetsu",
+   "preferred": "泰苏",
+   "category": "person"
+  },
+  {
+   "source": "Tiffion",
+   "preferred": "蒂菲恩",
+   "category": "person"
+  },
+  {
+   "source": "Tilly",
+   "preferred": "蒂莉",
+   "category": "person"
+  },
+  {
+   "source": "Timothy Colvin",
+   "preferred": "蒂莫西·科尔文",
+   "category": "person"
+  },
+  {
+   "source": "Tuomas",
+   "preferred": "托马斯",
+   "category": "person"
+  },
+  {
+   "source": "Umberto Hightower",
+   "preferred": "翁贝托·海托华",
+   "category": "person"
+  },
+  {
+   "source": "Virgil Corbett",
+   "preferred": "维吉尔·科比特",
+   "category": "person"
+  },
+  {
+   "source": "Wai Wan",
+   "preferred": "韦·万",
+   "category": "person"
+  },
+  {
+   "source": "Waldo Halfpenny",
+   "preferred": "沃尔多·哈夫彭尼",
+   "category": "person"
+  },
+  {
+   "source": "Wally Dinker",
+   "preferred": "沃利·丁克",
+   "category": "person"
+  },
+  {
+   "source": "Wazim Hadren",
+   "preferred": "瓦齐姆·哈德伦",
+   "category": "person"
+  },
+  {
+   "source": "Wendell Hosen",
+   "preferred": "温德尔·霍森",
+   "category": "person"
+  },
+  {
+   "source": "Wesley Dow",
+   "preferred": "韦斯利·道",
+   "category": "person"
+  },
+  {
+   "source": "Yemi",
+   "preferred": "耶米",
+   "category": "person"
+  },
+  {
+   "source": "Akloria",
+   "preferred": "阿克洛里亚",
+   "category": "place"
+  },
+  {
+   "source": "Aklorian Stronghold",
+   "preferred": "阿克洛里亚要塞",
+   "category": "place"
+  },
+  {
+   "source": "Barracks",
+   "preferred": "兵营",
+   "category": "place"
+  },
+  {
+   "source": "Bright Empire",
+   "preferred": "光明帝国",
+   "category": "place"
+  },
+  {
+   "source": "Brightwater",
+   "preferred": "明水",
+   "category": "place"
+  },
+  {
+   "source": "Caprine's Keep",
+   "preferred": "卡普林要塞",
+   "category": "place"
+  },
+  {
+   "source": "Computer Room",
+   "preferred": "计算机室",
+   "category": "place"
+  },
+  {
+   "source": "Copper Fields",
+   "preferred": "铜之原野",
+   "category": "place"
+  },
+  {
+   "source": "courtroom",
+   "preferred": "议事厅",
+   "category": "place",
+   "note": "女王在伊鲁米娜城堡里会见来客的大厅"
+  },
+  {
+   "source": "Crystal Eden",
+   "preferred": "水晶伊甸",
+   "category": "place"
+  },
+  {
+   "source": "Crystal Reef",
+   "preferred": "水晶礁",
+   "category": "place"
+  },
+  {
+   "source": "Cyantine",
+   "preferred": "赛安汀",
+   "category": "place"
+  },
+  {
+   "source": "Cyantine Citadel",
+   "preferred": "赛安汀堡垒",
+   "category": "place"
+  },
+  {
+   "source": "Devil's Belch Canyon",
+   "preferred": "恶魔嗝峡谷",
+   "category": "place"
+  },
+  {
+   "source": "Durani-Mo",
+   "preferred": "杜拉尼莫",
+   "category": "place"
+  },
+  {
+   "source": "Farex's Tomb",
+   "preferred": "法雷克斯之墓",
+   "category": "place"
+  },
+  {
+   "source": "Fields of Yore",
+   "preferred": "往昔之野",
+   "category": "place"
+  },
+  {
+   "source": "Gatehouse",
+   "preferred": "门楼",
+   "category": "place"
+  },
+  {
+   "source": "Hall of Warriors",
+   "preferred": "勇士大厅",
+   "category": "place"
+  },
+  {
+   "source": "Haskilia",
+   "preferred": "哈斯基利亚",
+   "category": "place"
+  },
+  {
+   "source": "Illumina",
+   "preferred": "伊鲁米娜",
+   "category": "place"
+  },
+  {
+   "source": "Illumina Castle",
+   "preferred": "伊鲁米娜城堡",
+   "category": "place"
+  },
+  {
+   "source": "Illumina Coast",
+   "preferred": "伊鲁米娜海岸",
+   "category": "place"
+  },
+  {
+   "source": "Mount Lore",
+   "preferred": "洛尔山",
+   "category": "place"
+  },
+  {
+   "source": "Natatorium",
+   "preferred": "水之殿",
+   "category": "place"
+  },
+  {
+   "source": "New Brightwater",
+   "preferred": "新明水镇",
+   "category": "place",
+   "allow": [
+    "新明水"
+   ]
+  },
+  {
+   "source": "Nutz's Smithy",
+   "preferred": "纳茨铁匠铺",
+   "category": "place"
+  },
+  {
+   "source": "Omnia",
+   "preferred": "奥姆尼亚",
+   "category": "place"
+  },
+  {
+   "source": "Outside the Core",
+   "preferred": "核心外围",
+   "category": "place"
+  },
+  {
+   "source": "Parham County",
+   "preferred": "帕勒姆郡",
+   "category": "place"
+  },
+  {
+   "source": "Queen's Chamber",
+   "preferred": "女王寝宫",
+   "category": "place"
+  },
+  {
+   "source": "Realm of Shadows",
+   "preferred": "暗影国度",
+   "category": "place"
+  },
+  {
+   "source": "Research Center",
+   "preferred": "研究中心",
+   "category": "place"
+  },
+  {
+   "source": "Shadani-Mo",
+   "preferred": "沙达尼莫",
+   "category": "place"
+  },
+  {
+   "source": "Shadow World",
+   "preferred": "暗影世界",
+   "category": "place"
+  },
+  {
+   "source": "Siren Statue",
+   "preferred": "海妖雕像",
+   "category": "place"
+  },
+  {
+   "source": "Siren's Lair",
+   "preferred": "海妖巢穴",
+   "category": "place"
+  },
+  {
+   "source": "South Courtyard",
+   "preferred": "南庭院",
+   "category": "place"
+  },
+  {
+   "source": "Spirit Canyon",
+   "preferred": "灵魂峡谷",
+   "category": "place"
+  },
+  {
+   "source": "Storage Room",
+   "preferred": "储藏室",
+   "category": "place"
+  },
+  {
+   "source": "Sudeki",
+   "preferred": "苏德基",
+   "category": "place",
+   "allow": [
+    "游戏",
+    "存档"
+   ]
+  },
+  {
+   "source": "Temple of Mo",
+   "preferred": "莫之神殿",
+   "category": "place"
+  },
+  {
+   "source": "The Countryside",
+   "preferred": "乡野",
+   "category": "place"
+  },
+  {
+   "source": "The Grotto",
+   "preferred": "洞窟",
+   "category": "place"
+  },
+  {
+   "source": "The King's Road",
+   "preferred": "国王大道",
+   "category": "place"
+  },
+  {
+   "source": "The Maze",
+   "preferred": "迷宫",
+   "category": "place"
+  },
+  {
+   "source": "Tiffion Harbor",
+   "preferred": "蒂菲恩港",
+   "category": "place"
+  },
+  {
+   "source": "Transentia",
+   "preferred": "特兰森提亚",
+   "category": "place"
+  },
+  {
+   "source": "Transentia City",
+   "preferred": "特兰森提亚城",
+   "category": "place"
+  },
+  {
+   "source": "Village Entrance",
+   "preferred": "村庄入口",
+   "category": "place"
+  },
+  {
+   "source": "Vosser's Peaks",
+   "preferred": "沃瑟峰",
+   "category": "place"
+  },
+  {
+   "source": "Abomination",
+   "preferred": "憎恶",
+   "category": "creature"
+  },
+  {
+   "source": "Accursed",
+   "preferred": "受诅者",
+   "category": "creature"
+  },
+  {
+   "source": "Aklorian Warrior",
+   "preferred": "阿克洛里亚战士",
+   "category": "creature"
+  },
+  {
+   "source": "anthropomorph",
+   "preferred": "兽人",
+   "category": "creature"
+  },
+  {
+   "source": "Aquaticlaw",
+   "preferred": "水爪蟹",
+   "category": "creature"
+  },
+  {
+   "source": "Archer",
+   "preferred": "弓箭手",
+   "category": "creature"
+  },
+  {
+   "source": "Arconite",
+   "preferred": "阿肯虫",
+   "category": "creature"
+  },
+  {
+   "source": "Arconite Lord",
+   "preferred": "阿肯虫领主",
+   "category": "creature"
+  },
+  {
+   "source": "Arconite Raider",
+   "preferred": "阿肯虫掠夺者",
+   "category": "creature"
+  },
+  {
+   "source": "Arconite Warlock",
+   "preferred": "阿肯虫术士",
+   "category": "creature"
+  },
+  {
+   "source": "Arconite Warrior",
+   "preferred": "阿肯虫战士",
+   "category": "creature"
+  },
+  {
+   "source": "Bat Spirit",
+   "preferred": "蝙蝠之灵",
+   "category": "creature"
+  },
+  {
+   "source": "Behemoth",
+   "preferred": "巨兽",
+   "category": "creature"
+  },
+  {
+   "source": "Blood Gnat",
+   "preferred": "血蚋",
+   "category": "creature"
+  },
+  {
+   "source": "Cerberus",
+   "preferred": "刻耳柏洛斯",
+   "category": "creature"
+  },
+  {
+   "source": "Controller",
+   "preferred": "控制者",
+   "category": "creature"
+  },
+  {
+   "source": "Crystal Crab",
+   "preferred": "水晶蟹",
+   "category": "creature"
+  },
+  {
+   "source": "Crystal Scribe",
+   "preferred": "水晶书记官",
+   "category": "creature"
+  },
+  {
+   "source": "Deathbringer",
+   "preferred": "死亡使者",
+   "category": "creature"
+  },
+  {
+   "source": "Eagle Spirit",
+   "preferred": "雄鹰之灵",
+   "category": "creature"
+  },
+  {
+   "source": "Elite Illumina Archer",
+   "preferred": "伊鲁米娜精英弓箭手",
+   "category": "creature"
+  },
+  {
+   "source": "Elite Illumina Captain",
+   "preferred": "伊鲁米娜精英队长",
+   "category": "creature"
+  },
+  {
+   "source": "Elite Illumina Guard",
+   "preferred": "伊鲁米娜精英卫兵",
+   "category": "creature"
+  },
+  {
+   "source": "Extractoclaw",
+   "preferred": "抽取之爪",
+   "category": "creature"
+  },
+  {
+   "source": "Glue Spider",
+   "preferred": "胶蛛",
+   "category": "creature"
+  },
+  {
+   "source": "Glue Spider Soldier",
+   "preferred": "胶蛛兵",
+   "category": "creature"
+  },
+  {
+   "source": "Grotesque",
+   "preferred": "怪物",
+   "category": "creature"
+  },
+  {
+   "source": "Horror",
+   "preferred": "恐兽",
+   "category": "creature"
+  },
+  {
+   "source": "Hunter-Killer",
+   "preferred": "猎杀者",
+   "category": "creature"
+  },
+  {
+   "source": "Hunter-Shooter",
+   "preferred": "猎射者",
+   "category": "creature"
+  },
+  {
+   "source": "Hunter-Slayer",
+   "preferred": "猎屠者",
+   "category": "creature"
+  },
+  {
+   "source": "Hyd. Myrmidon",
+   "preferred": "氢兽铁卫",
+   "category": "creature"
+  },
+  {
+   "source": "Hyd. Shaman",
+   "preferred": "氢兽萨满",
+   "category": "creature"
+  },
+  {
+   "source": "Hyd. Warrior",
+   "preferred": "氢兽战士",
+   "category": "creature"
+  },
+  {
+   "source": "Hydrogenate",
+   "preferred": "氢兽",
+   "category": "creature"
+  },
+  {
+   "source": "Illumina Guard",
+   "preferred": "伊鲁米娜卫兵",
+   "category": "creature",
+   "allow": [
+    "伊鲁米娜卫队",
+    "伊鲁米娜皇家卫队",
+    "伊鲁米娜皇家卫兵",
+    "伊鲁米娜"
+   ]
+  },
+  {
+   "source": "Illusion Master",
+   "preferred": "幻象大师",
+   "category": "creature"
+  },
+  {
+   "source": "Impaler Spider",
+   "preferred": "穿刺蛛",
+   "category": "creature"
+  },
+  {
+   "source": "Keeble Airbot Mk.II",
+   "preferred": "基布尔飞行机器人 Mk.II",
+   "category": "creature"
+  },
+  {
+   "source": "Keeble Liftbot Mk. XIV",
+   "preferred": "基布尔升降机器人 Mk.XIV",
+   "category": "creature"
+  },
+  {
+   "source": "Knight",
+   "preferred": "骑士",
+   "category": "creature"
+  },
+  {
+   "source": "Light Spawn",
+   "preferred": "光之幼体",
+   "category": "creature"
+  },
+  {
+   "source": "Mergadroid",
+   "preferred": "默加机器人",
+   "category": "creature"
+  },
+  {
+   "source": "Myrmidon",
+   "preferred": "铁卫",
+   "category": "creature"
+  },
+  {
+   "source": "Ogre",
+   "preferred": "食人魔",
+   "category": "creature"
+  },
+  {
+   "source": "Pack Master",
+   "preferred": "兽群首领",
+   "category": "creature"
+  },
+  {
+   "source": "Pirouette",
+   "preferred": "回旋者",
+   "category": "creature"
+  },
+  {
+   "source": "Scarecrow",
+   "preferred": "稻草人",
+   "category": "creature"
+  },
+  {
+   "source": "Scribe",
+   "preferred": "书记官",
+   "category": "creature"
+  },
+  {
+   "source": "Sergeant",
+   "preferred": "军士",
+   "category": "creature"
+  },
+  {
+   "source": "Shadow Orb",
+   "preferred": "暗影宝珠",
+   "category": "creature"
+  },
+  {
+   "source": "Siege Ogre",
+   "preferred": "攻城食人魔",
+   "category": "creature"
+  },
+  {
+   "source": "Slayer",
+   "preferred": "屠戮者",
+   "category": "creature"
+  },
+  {
+   "source": "Suicide Droid",
+   "preferred": "自爆机器人",
+   "category": "creature"
+  },
+  {
+   "source": "Toxic Scribe",
+   "preferred": "剧毒书记官",
+   "category": "creature"
+  },
+  {
+   "source": "Venom Gnat",
+   "preferred": "毒蚋",
+   "category": "creature"
+  },
+  {
+   "source": "War Wyrd",
+   "preferred": "战争宿命者",
+   "category": "creature"
+  },
+  {
+   "source": "Wolf Knight",
+   "preferred": "狼骑士",
+   "category": "creature"
+  },
+  {
+   "source": "Wolf Spirit",
+   "preferred": "狼之灵",
+   "category": "creature"
+  },
+  {
+   "source": "Woluf",
+   "preferred": "沃鲁夫",
+   "category": "creature"
+  },
+  {
+   "source": "Worker Spider",
+   "preferred": "工蛛",
+   "category": "creature"
+  },
+  {
+   "source": "Wyrd",
+   "preferred": "宿命者",
+   "category": "creature"
+  },
+  {
+   "source": "Wyrd Warlord",
+   "preferred": "宿命者督军",
+   "category": "creature"
+  },
+  {
+   "source": "Xcavator",
+   "preferred": "挖掘者",
+   "category": "creature"
+  },
+  {
+   "source": "Aegis Drink",
+   "preferred": "庇护饮料",
+   "category": "item"
+  },
+  {
+   "source": "Agarth's Cleaver",
+   "preferred": "阿加斯砍刀",
+   "category": "item"
+  },
+  {
+   "source": "Ailish Merged Armor",
+   "preferred": "艾丽什合一护甲",
+   "category": "item"
+  },
+  {
+   "source": "Aklorian Blaster",
+   "preferred": "阿克洛里亚爆能枪",
+   "category": "item"
+  },
+  {
+   "source": "Aklorian Crystal",
+   "preferred": "阿克洛里亚水晶",
+   "category": "item"
+  },
+  {
+   "source": "Alloy Shield",
+   "preferred": "合金护盾",
+   "category": "item"
+  },
+  {
+   "source": "Amaranth Drink",
+   "preferred": "苋红饮料",
+   "category": "item"
+  },
+  {
+   "source": "Anemomir",
+   "preferred": "风之貌",
+   "category": "item"
+  },
+  {
+   "source": "Antiquin Gem",
+   "preferred": "安提昆宝石",
+   "category": "item"
+  },
+  {
+   "source": "Apotheosis Drink",
+   "preferred": "神化饮料",
+   "category": "item"
+  },
+  {
+   "source": "Aquaticlaw Shell",
+   "preferred": "水爪蟹壳",
+   "category": "item"
+  },
+  {
+   "source": "Arconite Skull",
+   "preferred": "阿肯虫头骨",
+   "category": "item"
+  },
+  {
+   "source": "Arek Jar",
+   "preferred": "阿雷克罐",
+   "category": "item"
+  },
+  {
+   "source": "Arlo's Key",
+   "preferred": "阿洛的钥匙",
+   "category": "item"
+  },
+  {
+   "source": "Arlo's Room Key",
+   "preferred": "阿洛的房间钥匙",
+   "category": "item"
+  },
+  {
+   "source": "Balcony Key",
+   "preferred": "阳台钥匙",
+   "category": "item"
+  },
+  {
+   "source": "Balum's Staff",
+   "preferred": "巴勒姆的法杖",
+   "category": "item"
+  },
+  {
+   "source": "Batholith",
+   "preferred": "岩基",
+   "category": "item"
+  },
+  {
+   "source": "Battle Manual",
+   "preferred": "战斗手册",
+   "category": "item"
+  },
+  {
+   "source": "Bearal Fur",
+   "preferred": "比尔拉毛皮",
+   "category": "item"
+  },
+  {
+   "source": "Blazing Panacea",
+   "preferred": "炽焰万灵药",
+   "category": "item"
+  },
+  {
+   "source": "Blue Incense",
+   "preferred": "蓝色香料",
+   "category": "item"
+  },
+  {
+   "source": "Boathouse Key",
+   "preferred": "船屋钥匙",
+   "category": "item"
+  },
+  {
+   "source": "Brightwater Pearl",
+   "preferred": "明水珍珠",
+   "category": "item"
+  },
+  {
+   "source": "Buki Merged Armor",
+   "preferred": "布琪合一护甲",
+   "category": "item"
+  },
+  {
+   "source": "Cat Totem",
+   "preferred": "巨猫图腾",
+   "category": "item"
+  },
+  {
+   "source": "Chain Sword",
+   "preferred": "链剑",
+   "category": "item"
+  },
+  {
+   "source": "Chilltip Cane",
+   "preferred": "寒梢杖",
+   "category": "item"
+  },
+  {
+   "source": "Chronotron",
+   "preferred": "时光炮",
+   "category": "item"
+  },
+  {
+   "source": "Coelacanth Scale",
+   "preferred": "腔棘鱼鳞甲",
+   "category": "item"
+  },
+  {
+   "source": "Cogwheels",
+   "preferred": "齿轮",
+   "category": "item"
+  },
+  {
+   "source": "Combat Boost Scroll",
+   "preferred": "战斗增益卷轴",
+   "category": "item"
+  },
+  {
+   "source": "Combat Fortify Scroll",
+   "preferred": "战斗防御卷轴",
+   "category": "item"
+  },
+  {
+   "source": "Combat Regen Scroll",
+   "preferred": "战斗再生卷轴",
+   "category": "item"
+  },
+  {
+   "source": "Comfy Leather Chair",
+   "preferred": "舒适皮椅",
+   "category": "item"
+  },
+  {
+   "source": "Conductive Crystal",
+   "preferred": "导电水晶",
+   "category": "item"
+  },
+  {
+   "source": "Cooney's Receipt",
+   "preferred": "库尼的收据",
+   "category": "item"
+  },
+  {
+   "source": "Crab Crystal",
+   "preferred": "螃蟹水晶",
+   "category": "item"
+  },
+  {
+   "source": "Crystal Eden Key",
+   "preferred": "水晶伊甸钥匙",
+   "category": "item"
+  },
+  {
+   "source": "Crystal Lightbulb",
+   "preferred": "水晶灯泡",
+   "category": "item"
+  },
+  {
+   "source": "Crystal Reef Key",
+   "preferred": "水晶礁钥匙",
+   "category": "item"
+  },
+  {
+   "source": "Cyantine Eye",
+   "preferred": "赛安汀之眼",
+   "category": "item"
+  },
+  {
+   "source": "Dark Moon",
+   "preferred": "暗月",
+   "category": "item"
+  },
+  {
+   "source": "Darklight Gear",
+   "preferred": "暗光装备",
+   "category": "item"
+  },
+  {
+   "source": "Debilitator",
+   "preferred": "衰弱枪",
+   "category": "item"
+  },
+  {
+   "source": "Decryption Device",
+   "preferred": "解密装置",
+   "category": "item"
+  },
+  {
+   "source": "Dilodactyl Hide",
+   "preferred": "迪洛翼龙皮",
+   "category": "item"
+  },
+  {
+   "source": "Dragon Totem",
+   "preferred": "巨龙图腾",
+   "category": "item"
+  },
+  {
+   "source": "Dream Shroud",
+   "preferred": "梦境披风",
+   "category": "item"
+  },
+  {
+   "source": "Eagle Totem",
+   "preferred": "雄鹰图腾",
+   "category": "item"
+  },
+  {
+   "source": "Eden Coral",
+   "preferred": "伊甸珊瑚",
+   "category": "item"
+  },
+  {
+   "source": "Elco Merged Armor",
+   "preferred": "艾尔科合一护甲",
+   "category": "item"
+  },
+  {
+   "source": "Emerald Crystal",
+   "preferred": "翡翠水晶",
+   "category": "item"
+  },
+  {
+   "source": "Emerald Panacea",
+   "preferred": "翡翠万灵药",
+   "category": "item"
+  },
+  {
+   "source": "Empty Stew Bowl",
+   "preferred": "空炖菜碗",
+   "category": "item"
+  },
+  {
+   "source": "Equinestral Shard",
+   "preferred": "天马碎片",
+   "category": "item"
+  },
+  {
+   "source": "Essence Burn Scroll",
+   "preferred": "灵力燃烧卷轴",
+   "category": "item"
+  },
+  {
+   "source": "Essence Gnawer Scroll",
+   "preferred": "灵力吞噬卷轴",
+   "category": "item"
+  },
+  {
+   "source": "Essence Shield",
+   "preferred": "灵力护盾",
+   "category": "item"
+  },
+  {
+   "source": "Fallen Warrior's Skull",
+   "preferred": "阵亡战士的头骨",
+   "category": "item"
+  },
+  {
+   "source": "Faustian Blade",
+   "preferred": "浮士德之刃",
+   "category": "item"
+  },
+  {
+   "source": "Fiery Crystal",
+   "preferred": "烈焰水晶",
+   "category": "item"
+  },
+  {
+   "source": "Full Arek Jar",
+   "preferred": "装满的阿雷克罐",
+   "category": "item"
+  },
+  {
+   "source": "Galex's Key",
+   "preferred": "加莱克斯的钥匙",
+   "category": "item"
+  },
+  {
+   "source": "Ghost Orb",
+   "preferred": "幽灵宝珠",
+   "category": "item"
+  },
+  {
+   "source": "Glue-Spider Duct",
+   "preferred": "胶蛛丝腺",
+   "category": "item"
+  },
+  {
+   "source": "Gnat Stinger",
+   "preferred": "蚋刺",
+   "category": "item"
+  },
+  {
+   "source": "Golden Panacea",
+   "preferred": "黄金万灵药",
+   "category": "item"
+  },
+  {
+   "source": "Golem Heart Gem",
+   "preferred": "魔像心石",
+   "category": "item"
+  },
+  {
+   "source": "Haskilian Plate",
+   "preferred": "哈斯基利亚板甲",
+   "category": "item"
+  },
+  {
+   "source": "Healing Elixir",
+   "preferred": "治疗灵药",
+   "category": "item"
+  },
+  {
+   "source": "Healing Ointment",
+   "preferred": "治疗药膏",
+   "category": "item"
+  },
+  {
+   "source": "Healing Potion",
+   "preferred": "治疗药水",
+   "category": "item"
+  },
+  {
+   "source": "Healing Salve",
+   "preferred": "治疗软膏",
+   "category": "item"
+  },
+  {
+   "source": "Healing Tincture",
+   "preferred": "治疗酊剂",
+   "category": "item"
+  },
+  {
+   "source": "Heart Circuit",
+   "preferred": "心形电路",
+   "category": "item"
+  },
+  {
+   "source": "Hexam's Key",
+   "preferred": "赫克萨姆的钥匙",
+   "category": "item"
+  },
+  {
+   "source": "Histanica",
+   "preferred": "希斯塔尼卡",
+   "category": "item"
+  },
+  {
+   "source": "Holy Nectar",
+   "preferred": "神圣甘露",
+   "category": "item"
+  },
+  {
+   "source": "Huge Gold Bar",
+   "preferred": "巨大金条",
+   "category": "item"
+  },
+  {
+   "source": "Hukin's Fate",
+   "preferred": "胡金的宿命",
+   "category": "item"
+  },
+  {
+   "source": "Hunting Spear",
+   "preferred": "猎矛",
+   "category": "item"
+  },
+  {
+   "source": "Hydrogenate Scale",
+   "preferred": "氢兽鳞片",
+   "category": "item"
+  },
+  {
+   "source": "Illumina Crystal",
+   "preferred": "伊鲁米娜水晶",
+   "category": "item"
+  },
+  {
+   "source": "Illumina Opal",
+   "preferred": "伊鲁米娜蛋白石",
+   "category": "item"
+  },
+  {
+   "source": "Illuminite",
+   "preferred": "伊鲁米石",
+   "category": "item",
+   "allow": [
+    "伊鲁米娜人"
+   ]
+  },
+  {
+   "source": "Ion Fluxinator",
+   "preferred": "离子激流炮",
+   "category": "item"
+  },
+  {
+   "source": "Jagged-Edged Scroll",
+   "preferred": "锯齿刃卷轴",
+   "category": "item"
+  },
+  {
+   "source": "Jakome",
+   "preferred": "贾科姆",
+   "category": "item"
+  },
+  {
+   "source": "Kalamar Armor",
+   "preferred": "卡拉玛护甲",
+   "category": "item"
+  },
+  {
+   "source": "Kalamarka",
+   "preferred": "卡拉玛卡",
+   "category": "item"
+  },
+  {
+   "source": "Kargal Fur",
+   "preferred": "卡加尔毛皮",
+   "category": "item"
+  },
+  {
+   "source": "Kirklin-Rah's Key",
+   "preferred": "柯克林拉的钥匙",
+   "category": "item"
+  },
+  {
+   "source": "Knightly Armor",
+   "preferred": "骑士护甲",
+   "category": "item"
+  },
+  {
+   "source": "Large Fish",
+   "preferred": "大鱼",
+   "category": "item"
+  },
+  {
+   "source": "Lily Seeds",
+   "preferred": "百合种子",
+   "category": "item"
+  },
+  {
+   "source": "Little Fish",
+   "preferred": "小鱼",
+   "category": "item"
+  },
+  {
+   "source": "Luster",
+   "preferred": "光辉",
+   "category": "item"
+  },
+  {
+   "source": "Luster Brew",
+   "preferred": "光辉佳酿",
+   "category": "item"
+  },
+  {
+   "source": "Luster Drink",
+   "preferred": "光辉饮料",
+   "category": "item"
+  },
+  {
+   "source": "Luster Wine",
+   "preferred": "光辉酒",
+   "category": "item"
+  },
+  {
+   "source": "Mammoth's Fang",
+   "preferred": "猛犸之牙",
+   "category": "item"
+  },
+  {
+   "source": "Marble Shard",
+   "preferred": "大理石碎片",
+   "category": "item"
+  },
+  {
+   "source": "Master Key Card",
+   "preferred": "万能钥匙卡",
+   "category": "item"
+  },
+  {
+   "source": "Melakorka",
+   "preferred": "梅拉科卡",
+   "category": "item"
+  },
+  {
+   "source": "Mephiticus",
+   "preferred": "梅菲提克斯",
+   "category": "item"
+  },
+  {
+   "source": "Mermaid Pearl",
+   "preferred": "美人鱼珍珠",
+   "category": "item"
+  },
+  {
+   "source": "Meteor Sample",
+   "preferred": "陨石样本",
+   "category": "item"
+  },
+  {
+   "source": "Miracle Potion",
+   "preferred": "奇迹药水",
+   "category": "item"
+  },
+  {
+   "source": "Mist Tiger",
+   "preferred": "雾虎",
+   "category": "item"
+  },
+  {
+   "source": "Mojo",
+   "preferred": "魔咒",
+   "category": "item"
+  },
+  {
+   "source": "Moondust Vial",
+   "preferred": "月尘瓶",
+   "category": "item"
+  },
+  {
+   "source": "Mournblade",
+   "preferred": "哀悼之刃",
+   "category": "item"
+  },
+  {
+   "source": "Navigation Stone",
+   "preferred": "导航石",
+   "category": "item"
+  },
+  {
+   "source": "Nectar",
+   "preferred": "甘露",
+   "category": "item"
+  },
+  {
+   "source": "Neutron Blunderbuss",
+   "preferred": "中子喇叭枪",
+   "category": "item"
+  },
+  {
+   "source": "Nightshadow",
+   "preferred": "夜影",
+   "category": "item"
+  },
+  {
+   "source": "Oars",
+   "preferred": "船桨",
+   "category": "item"
+  },
+  {
+   "source": "Oil Painting",
+   "preferred": "油画",
+   "category": "item"
+  },
+  {
+   "source": "Omnium",
+   "preferred": "全能晶",
+   "category": "item"
+  },
+  {
+   "source": "Omnium Crystal Map",
+   "preferred": "全能晶分布图",
+   "category": "item"
+  },
+  {
+   "source": "Omnium Rocket Gun",
+   "preferred": "全能晶火箭枪",
+   "category": "item"
+  },
+  {
+   "source": "Orb of Might",
+   "preferred": "力量宝珠",
+   "category": "item"
+  },
+  {
+   "source": "Orb of Power",
+   "preferred": "魔力宝珠",
+   "category": "item"
+  },
+  {
+   "source": "Orb of Sanctuary",
+   "preferred": "庇护宝珠",
+   "category": "item"
+  },
+  {
+   "source": "Orb of Vigor",
+   "preferred": "活力宝珠",
+   "category": "item"
+  },
+  {
+   "source": "Orb of Wisdom",
+   "preferred": "智慧宝珠",
+   "category": "item"
+  },
+  {
+   "source": "Ordinary Rock",
+   "preferred": "普通石头",
+   "category": "item"
+  },
+  {
+   "source": "Padded Chair",
+   "preferred": "软垫椅",
+   "category": "item"
+  },
+  {
+   "source": "Panacea",
+   "preferred": "万灵药",
+   "category": "item",
+   "allow": [
+    "万灵草"
+   ]
+  },
+  {
+   "source": "Parrot's Feather",
+   "preferred": "鹦鹉羽毛",
+   "category": "item"
+  },
+  {
+   "source": "Party Invitation",
+   "preferred": "派对请柬",
+   "category": "item"
+  },
+  {
+   "source": "Pathosis",
+   "preferred": "疫毒",
+   "category": "item"
+  },
+  {
+   "source": "Plasma Launcher",
+   "preferred": "等离子发射器",
+   "category": "item"
+  },
+  {
+   "source": "Power-Plant Key",
+   "preferred": "发电厂钥匙",
+   "category": "item"
+  },
+  {
+   "source": "Preystalker",
+   "preferred": "猎踪者",
+   "category": "item"
+  },
+  {
+   "source": "Processed Transentium",
+   "preferred": "精炼特兰森矿",
+   "category": "item"
+  },
+  {
+   "source": "Proton Phaser",
+   "preferred": "质子相位枪",
+   "category": "item"
+  },
+  {
+   "source": "Prototype Shield",
+   "preferred": "原型护盾",
+   "category": "item"
+  },
+  {
+   "source": "Queen's Rose",
+   "preferred": "女王的玫瑰",
+   "category": "item"
+  },
+  {
+   "source": "Quicksilver Suit",
+   "preferred": "水银战衣",
+   "category": "item"
+  },
+  {
+   "source": "Raw Mineral",
+   "preferred": "原矿",
+   "category": "item"
+  },
+  {
+   "source": "Recruit's Sword",
+   "preferred": "新兵之剑",
+   "category": "item"
+  },
+  {
+   "source": "Red Door Key",
+   "preferred": "红门钥匙",
+   "category": "item"
+  },
+  {
+   "source": "Red Incense",
+   "preferred": "红色香料",
+   "category": "item"
+  },
+  {
+   "source": "Reptuffalo Hide",
+   "preferred": "蜥牛皮",
+   "category": "item"
+  },
+  {
+   "source": "Revive",
+   "preferred": "复活",
+   "category": "item"
+  },
+  {
+   "source": "Robot Cog",
+   "preferred": "机器人齿轮",
+   "category": "item"
+  },
+  {
+   "source": "Royal Potion",
+   "preferred": "皇家药水",
+   "category": "item"
+  },
+  {
+   "source": "Royal Scepter",
+   "preferred": "皇家权杖",
+   "category": "item"
+  },
+  {
+   "source": "Runic Blade",
+   "preferred": "符文之刃",
+   "category": "item"
+  },
+  {
+   "source": "Sapirro Gem",
+   "preferred": "萨皮罗宝石",
+   "category": "item"
+  },
+  {
+   "source": "Sapphire Panacea",
+   "preferred": "蓝宝石万灵药",
+   "category": "item"
+  },
+  {
+   "source": "School Key",
+   "preferred": "学校钥匙",
+   "category": "item"
+  },
+  {
+   "source": "Scribe Skin",
+   "preferred": "书记官之皮",
+   "category": "item"
+  },
+  {
+   "source": "Self-Help Book",
+   "preferred": "励志书",
+   "category": "item"
+  },
+  {
+   "source": "Seraphitic Armor",
+   "preferred": "炽天使护甲",
+   "category": "item"
+  },
+  {
+   "source": "Shadani Crystal",
+   "preferred": "沙达尼水晶",
+   "category": "item"
+  },
+  {
+   "source": "Shadow Armor",
+   "preferred": "暗影护甲",
+   "category": "item"
+  },
+  {
+   "source": "Shadowstone",
+   "preferred": "暗影石",
+   "category": "item"
+  },
+  {
+   "source": "Shalizeh",
+   "preferred": "沙丽泽",
+   "category": "item"
+  },
+  {
+   "source": "Shell Key",
+   "preferred": "贝壳钥匙",
+   "category": "item"
+  },
+  {
+   "source": "Silk Dress",
+   "preferred": "丝绸长裙",
+   "category": "item"
+  },
+  {
+   "source": "Silver Stem Petals",
+   "preferred": "银茎花瓣",
+   "category": "item"
+  },
+  {
+   "source": "Siren's Song",
+   "preferred": "海妖之歌",
+   "category": "item"
+  },
+  {
+   "source": "Skill Ointment",
+   "preferred": "技能药膏",
+   "category": "item"
+  },
+  {
+   "source": "Skill Potion",
+   "preferred": "技能药水",
+   "category": "item"
+  },
+  {
+   "source": "Skill Salve",
+   "preferred": "技能软膏",
+   "category": "item"
+  },
+  {
+   "source": "Skill Tincture",
+   "preferred": "技能酊剂",
+   "category": "item"
+  },
+  {
+   "source": "Skorchion Claw",
+   "preferred": "灼蝎之爪",
+   "category": "item"
+  },
+  {
+   "source": "Sky Crystal",
+   "preferred": "天空水晶",
+   "category": "item"
+  },
+  {
+   "source": "Soul Nectar",
+   "preferred": "灵魂甘露",
+   "category": "item"
+  },
+  {
+   "source": "Soul Seeker Scroll",
+   "preferred": "寻魂卷轴",
+   "category": "item"
+  },
+  {
+   "source": "Soul Whisper",
+   "preferred": "灵魂低语",
+   "category": "item"
+  },
+  {
+   "source": "Special Fishing Bait",
+   "preferred": "特制鱼饵",
+   "category": "item"
+  },
+  {
+   "source": "Spirit Nectar",
+   "preferred": "精神甘露",
+   "category": "item"
+  },
+  {
+   "source": "Spirit Orb",
+   "preferred": "灵魂宝珠",
+   "category": "item"
+  },
+  {
+   "source": "Staeysekin",
+   "preferred": "斯泰瑟金",
+   "category": "item"
+  },
+  {
+   "source": "Stardust Vial",
+   "preferred": "星尘瓶",
+   "category": "item"
+  },
+  {
+   "source": "Starflare Vial",
+   "preferred": "星焰瓶",
+   "category": "item"
+  },
+  {
+   "source": "Sunstone",
+   "preferred": "太阳石",
+   "category": "item"
+  },
+  {
+   "source": "Tal Merged Armor",
+   "preferred": "塔尔合一护甲",
+   "category": "item"
+  },
+  {
+   "source": "Tale of Farex Lore",
+   "preferred": "法雷克斯·洛尔传说",
+   "category": "item"
+  },
+  {
+   "source": "Talos' Key",
+   "preferred": "塔洛斯的钥匙",
+   "category": "item"
+  },
+  {
+   "source": "Talos' letter",
+   "preferred": "塔洛斯的信",
+   "category": "item"
+  },
+  {
+   "source": "Tetsu Holy Symbol",
+   "preferred": "泰苏圣徽",
+   "category": "item"
+  },
+  {
+   "source": "The Ice Maiden",
+   "preferred": "冰之少女",
+   "category": "item"
+  },
+  {
+   "source": "Transentine Crystal",
+   "preferred": "特兰森提亚水晶",
+   "category": "item"
+  },
+  {
+   "source": "Tribal Hide",
+   "preferred": "部族皮甲",
+   "category": "item"
+  },
+  {
+   "source": "Trouser Suspenders",
+   "preferred": "裤子背带",
+   "category": "item"
+  },
+  {
+   "source": "Vampire Fanged Scroll",
+   "preferred": "吸血獠牙卷轴",
+   "category": "item"
+  },
+  {
+   "source": "Venom Rune",
+   "preferred": "毒液符文",
+   "category": "item"
+  },
+  {
+   "source": "Veshchenega",
+   "preferred": "维什切涅加",
+   "category": "item"
+  },
+  {
+   "source": "Vessel of True Sight",
+   "preferred": "真视之器",
+   "category": "item"
+  },
+  {
+   "source": "Veteran's Key",
+   "preferred": "老兵钥匙",
+   "category": "item"
+  },
+  {
+   "source": "Wazim's Key",
+   "preferred": "瓦齐姆的钥匙",
+   "category": "item"
+  },
+  {
+   "source": "Wilderness Map",
+   "preferred": "荒野地图",
+   "category": "item"
+  },
+  {
+   "source": "Witch Armor",
+   "preferred": "女巫护甲",
+   "category": "item"
+  },
+  {
+   "source": "Wizardwood Stave",
+   "preferred": "巫木法杖",
+   "category": "item"
+  },
+  {
+   "source": "Wolf Totem",
+   "preferred": "狼图腾",
+   "category": "item"
+  },
+  {
+   "source": "Woluf Pelt",
+   "preferred": "沃鲁夫毛皮",
+   "category": "item"
+  },
+  {
+   "source": "Wooden Stool",
+   "preferred": "木凳",
+   "category": "item"
+  },
+  {
+   "source": "Wyrdlord Gem",
+   "preferred": "宿命领主宝石",
+   "category": "item"
+  },
+  {
+   "source": "Xuric's Shockstaff",
+   "preferred": "苏里克的电击法杖",
+   "category": "item"
+  },
+  {
+   "source": "Yellow Incense",
+   "preferred": "黄色香料",
+   "category": "item"
+  },
+  {
+   "source": "Asilas the Wolf",
+   "preferred": "狼灵阿西拉斯",
+   "category": "skill"
+  },
+  {
+   "source": "Blade Dance",
+   "preferred": "剑刃之舞",
+   "category": "skill"
+  },
+  {
+   "source": "Blade Spark",
+   "preferred": "火花斩",
+   "category": "skill"
+  },
+  {
+   "source": "Blaze Ball",
+   "preferred": "烈焰弹",
+   "category": "skill"
+  },
+  {
+   "source": "Celestial Circle",
+   "preferred": "天界之环",
+   "category": "skill"
+  },
+  {
+   "source": "Clawed Frenzy",
+   "preferred": "狂爪乱舞",
+   "category": "skill"
+  },
+  {
+   "source": "Cybernetica",
+   "preferred": "赛博射击",
+   "category": "skill"
+  },
+  {
+   "source": "Dragon Fire",
+   "preferred": "龙之火焰",
+   "category": "skill"
+  },
+  {
+   "source": "Gaze of the Wind",
+   "preferred": "风之凝视",
+   "category": "skill"
+  },
+  {
+   "source": "Geyser Charge",
+   "preferred": "间歇泉冲击",
+   "category": "skill"
+  },
+  {
+   "source": "Iron Warrior",
+   "preferred": "钢铁战士",
+   "category": "skill"
+  },
+  {
+   "source": "Nano-Enhancement",
+   "preferred": "纳米强化",
+   "category": "skill"
+  },
+  {
+   "source": "Path of the Warrior",
+   "preferred": "战士之道",
+   "category": "skill"
+  },
+  {
+   "source": "Permaforce",
+   "preferred": "永冻之力",
+   "category": "skill"
+  },
+  {
+   "source": "Plasmatica",
+   "preferred": "等离子炮",
+   "category": "skill"
+  },
+  {
+   "source": "Shadow Nexus",
+   "preferred": "暗影枢纽",
+   "category": "skill"
+  },
+  {
+   "source": "Shin Splitter",
+   "preferred": "断胫斩",
+   "category": "skill"
+  },
+  {
+   "source": "Spirit Wind",
+   "preferred": "灵风",
+   "category": "skill"
+  },
+  {
+   "source": "Storm Kicks",
+   "preferred": "风暴踢",
+   "category": "skill"
+  },
+  {
+   "source": "Tesla Shield",
+   "preferred": "特斯拉护盾",
+   "category": "skill"
+  },
+  {
+   "source": "Toxic Cloud",
+   "preferred": "毒云",
+   "category": "skill"
+  },
+  {
+   "source": "Trick Shot",
+   "preferred": "绝技射击",
+   "category": "skill"
+  },
+  {
+   "source": "Will of the Sword",
+   "preferred": "剑之意志",
+   "category": "skill"
+  },
+  {
+   "source": "Witch's Kiss",
+   "preferred": "女巫之吻",
+   "category": "skill"
+  },
+  {
+   "source": "Blessing of Mo",
+   "preferred": "莫之祝福",
+   "category": "combo"
+  },
+  {
+   "source": "Dragonhide",
+   "preferred": "龙皮",
+   "category": "combo"
+  },
+  {
+   "source": "Fire and Ice",
+   "preferred": "冰与火",
+   "category": "combo"
+  },
+  {
+   "source": "Moon Wolf",
+   "preferred": "月狼",
+   "category": "combo"
+  },
+  {
+   "source": "Pure Land",
+   "preferred": "净土",
+   "category": "combo"
+  },
+  {
+   "source": "Spirit Flute",
+   "preferred": "灵魂之笛",
+   "category": "combo"
+  },
+  {
+   "source": "Storm of Wrath",
+   "preferred": "愤怒风暴",
+   "category": "combo"
+  },
+  {
+   "source": "Sword of Ashuran",
+   "preferred": "阿舒兰之剑",
+   "category": "combo"
+  },
+  {
+   "source": "Unkind Universe",
+   "preferred": "无情宇宙",
+   "category": "combo"
+  },
+  {
+   "source": "Anti Evil",
+   "preferred": "辟邪",
+   "category": "effect"
+  },
+  {
+   "source": "Anti Venom",
+   "preferred": "抗毒",
+   "category": "effect"
+  },
+  {
+   "source": "Bat Fang",
+   "preferred": "蝙蝠之牙",
+   "category": "effect"
+  },
+  {
+   "source": "Combat Boost",
+   "preferred": "战斗增益",
+   "category": "effect"
+  },
+  {
+   "source": "Combat Fortify",
+   "preferred": "战斗防御",
+   "category": "effect"
+  },
+  {
+   "source": "Combat Regen",
+   "preferred": "战斗再生",
+   "category": "effect"
+  },
+  {
+   "source": "Curse",
+   "preferred": "诅咒",
+   "category": "effect"
+  },
+  {
+   "source": "Damage Shield",
+   "preferred": "伤害护盾",
+   "category": "effect"
+  },
+  {
+   "source": "Essence Burn",
+   "preferred": "灵力燃烧",
+   "category": "effect"
+  },
+  {
+   "source": "Essence Gnaw",
+   "preferred": "灵力吞噬",
+   "category": "effect"
+  },
+  {
+   "source": "Freeze",
+   "preferred": "冰冻",
+   "category": "effect",
+   "allow": [
+    "冻结"
+   ]
+  },
+  {
+   "source": "Heart Seeker",
+   "preferred": "寻心",
+   "category": "effect"
+  },
+  {
+   "source": "Hex Proof",
+   "preferred": "防咒",
+   "category": "effect"
+  },
+  {
+   "source": "Jagged Edged",
+   "preferred": "锯齿刃",
+   "category": "effect"
+  },
+  {
+   "source": "Mana Spark",
+   "preferred": "法力火花",
+   "category": "effect"
+  },
+  {
+   "source": "Poison",
+   "preferred": "中毒",
+   "category": "effect"
+  },
+  {
+   "source": "Razor Edged",
+   "preferred": "剃刀刃",
+   "category": "effect"
+  },
+  {
+   "source": "Slow",
+   "preferred": "迟缓",
+   "category": "effect",
+   "allow": [
+    "减慢",
+    "变慢",
+    "又慢",
+    "慢",
+    "缓慢"
+   ]
+  },
+  {
+   "source": "Soul Seeker",
+   "preferred": "寻魂",
+   "category": "effect"
+  },
+  {
+   "source": "Spirit Bite",
+   "preferred": "灵魂撕咬",
+   "category": "effect"
+  },
+  {
+   "source": "Vampire Fang",
+   "preferred": "吸血鬼之牙",
+   "category": "effect"
+  },
+  {
+   "source": "Weaken",
+   "preferred": "虚弱",
+   "category": "effect",
+   "allow": [
+    "削弱"
+   ]
+  },
+  {
+   "source": "Advancement Point",
+   "preferred": "进阶点",
+   "category": "system"
+  },
+  {
+   "source": "Combo",
+   "preferred": "连招",
+   "category": "system"
+  },
+  {
+   "source": "Dispel",
+   "preferred": "驱散",
+   "category": "system"
+  },
+  {
+   "source": "Enchantment",
+   "preferred": "附魔",
+   "category": "system"
+  },
+  {
+   "source": "Essence",
+   "preferred": "灵力",
+   "category": "system"
+  },
+  {
+   "source": "Florin",
+   "preferred": "弗罗林",
+   "category": "system",
+   "note": "货币"
+  },
+  {
+   "source": "Health",
+   "preferred": "生命",
+   "category": "system"
+  },
+  {
+   "source": "Power",
+   "preferred": "魔力",
+   "category": "system",
+   "allow": [
+    "发电",
+    "威力"
+   ]
+  },
+  {
+   "source": "Quick Menu",
+   "preferred": "快捷菜单",
+   "category": "system"
+  },
+  {
+   "source": "Quick Shot",
+   "preferred": "快捷键",
+   "category": "system",
+   "note": "指 1 至 4 号快捷使用；具体物品称“快捷物品”"
+  },
+  {
+   "source": "Skill",
+   "preferred": "技能",
+   "category": "system"
+  },
+  {
+   "source": "Skill Strike",
+   "preferred": "技能攻击",
+   "category": "system"
+  },
+  {
+   "source": "Spirit Strike",
+   "preferred": "灵魂一击",
+   "category": "system"
+  },
+  {
+   "source": "Sweep Attack",
+   "preferred": "横扫攻击",
+   "category": "system"
+  },
+  {
+   "source": "Age of Unity",
+   "preferred": "统一纪元",
+   "category": "lore"
+  },
+  {
+   "source": "Peace Shield",
+   "preferred": "和平护盾",
+   "category": "lore"
+  },
+  {
+   "source": "Time of Separation",
+   "preferred": "分离之时",
+   "category": "lore"
+  },
+  {
+   "source": "Transentium",
+   "preferred": "特兰森矿",
+   "category": "lore",
+   "allow": [
+    "特兰森"
+   ]
+  },
+  {
+   "source": "Vessel of Souls",
+   "preferred": "灵魂容器",
+   "category": "lore"
+  },
+  {
+   "source": "World Stone",
+   "preferred": "世界之石",
+   "category": "lore"
+  }
+ ]
+}

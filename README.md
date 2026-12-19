@@ -2,12 +2,12 @@
 
 适用于 GOG 版《Sudeki》（英文安装）。汉化以 [SudekiFix](https://github.com/jyh9521/Sudeki-Fix) 模组的形式加载：文件放在 `SudekiFix\mods\zh-CN\`，不改动游戏原文件。
 
-菜单、物品、任务、教程、怪物图鉴、场景说明和全部对话字幕都已有中文初稿，SudekiFix 的设置页和按键页也有中文。译文尚未在游戏里通读，测试情况见 [模组 003](docs/MOD_003.md)。
+菜单、物品、任务、教程、怪物图鉴、场景说明和全部对话字幕都已有中文初稿，SudekiFix 的设置页和按键页也有中文。译名见 [名词表](locales/zh-CN/glossary.json)，测试情况见 [模组 004](docs/MOD_004.md)。
 
 ## 环境
 
 - Python 3.12+，`pip install -r requirements.txt`
-- 思源黑体 SC Regular（OFL）放在 `build/dependencies/SourceHanSansSC-Regular.otf`，校验值见 `locales/zh-CN/font.json`
+- 霞鹜文楷等宽 GB 屏幕阅读版（OFL）放在 `build/dependencies/LXGWWenKaiMonoGBScreen.ttf`，许可证放在同一文件夹的 `LXGWWenKai_OFL.txt`，校验值见 `locales/zh-CN/font.json`
 - 原版游戏文件，身份见 `docs/input-manifest.json`。构建只读取哈希一致的文件；游戏目录里的文件被改过时，会改用 `_sudeki_cn_backup` 中的原件。
 
 ## 常用命令
@@ -16,7 +16,9 @@
 $game = "C:\Program Files\GOG Galaxy\Games\Sudeki"
 python tools/sudeki.py extract --game $game    # 生成翻译目录（含英文原文，不入库）
 foreach ($n in "ui", "strings", "speech") { python tools/sudeki.py import locales/zh-CN/seeds/$n.json }
-python tools/sudeki.py build --game $game --preview --zip Sudeki-CN-mod-003
+python tools/check_terms.py                      # 用名词表核对译文
+./tools/build-plugin.ps1                        # 需要 MSVC x86 生成工具
+python tools/sudeki.py build --game $game --preview --zip Sudeki-CN-mod-004
 python tests/check_package.py                  # 构建结果对照目录
 python tools/sudeki.py export                   # 改完目录后写回 seeds
 python -m unittest discover -s tests            # 格式测试；设 SUDEKI_GAME 可跑原版往返
