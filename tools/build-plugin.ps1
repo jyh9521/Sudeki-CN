@@ -11,7 +11,7 @@ $cmd = @"
 @echo off
 call "$(Join-Path $vs 'VC\Auxiliary\Build\vcvars32.bat')" >nul
 if errorlevel 1 exit /b 1
-cl /nologo /std:c++17 /W4 /WX /O2 /MT /LD /utf-8 /Brepro "$root\plugin\zhcn.cpp" /Fo"$out\\" /link /OUT:"$out\zhcn.dll" /INCREMENTAL:NO /Brepro
+cl /nologo /std:c++17 /W4 /WX /O2 /MT /LD /utf-8 /Brepro "$root\plugin\zhcn.cpp" /Fo"$out\\" /link /OUT:"$out\zhcn.dll" /IMPLIB:"$out\zhcn.lib" /INCREMENTAL:NO /Brepro
 if errorlevel 1 exit /b 1
 cl /nologo /std:c++17 /W4 /WX /O2 /MT /EHsc /utf-8 /Brepro "$root\tests\plugin_test.cpp" /I"$root\plugin" /Fo"$out\\" /link /OUT:"$out\plugin_test.exe" /INCREMENTAL:NO /Brepro /BASE:0x20000000 /FIXED
 exit /b %errorlevel%
