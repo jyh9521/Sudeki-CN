@@ -2,7 +2,7 @@
 
 适用于 GOG 版《Sudeki》（英文安装）。汉化以 [SudekiFix](https://github.com/jyh9521/Sudeki-Fix) 模组的形式加载：文件放在 `SudekiFix\mods\zh-CN\`，不改动游戏原文件。
 
-菜单、物品、任务、教程、怪物图鉴、场景说明和全部对话字幕都已有中文初稿，SudekiFix 的设置页和按键页也有中文。译名见 [名词表](locales/zh-CN/glossary.json)，测试情况见 [模组 004](docs/MOD_004.md)。
+菜单、物品、任务、教程、怪物图鉴、场景说明和全部对话字幕都已有中文初稿，SudekiFix 的设置页和按键页也有中文。译名见 [名词表](locales/zh-CN/glossary.json)，测试情况见 [模组 005](docs/MOD_005.md)。
 
 ## 环境
 
@@ -18,7 +18,7 @@ python tools/sudeki.py extract --game $game    # 生成翻译目录（含英文�
 foreach ($n in "ui", "strings", "speech") { python tools/sudeki.py import locales/zh-CN/seeds/$n.json }
 python tools/check_terms.py                      # 用名词表核对译文
 ./tools/build-plugin.ps1                        # 需要 MSVC x86 生成工具
-python tools/sudeki.py build --game $game --preview --zip Sudeki-CN-mod-004
+python tools/sudeki.py build --game $game --preview --zip Sudeki-CN-mod-005
 python tests/check_package.py                  # 构建结果对照目录
 python tools/sudeki.py export                   # 改完目录后写回 seeds
 python -m unittest discover -s tests            # 格式测试；设 SUDEKI_GAME 可跑原版往返
@@ -26,7 +26,7 @@ python -m unittest discover -s tests            # 格式测试；设 SUDEKI_GAME
 
 ## 安装
 
-1. 先安装 SudekiFix 0.3.0 或更新版本（把它的 `dinput8.dll` 和 `SudekiFix` 文件夹放进游戏目录）。
+1. 先安装 SudekiFix 0.4.0 或更新版本（把它的 `dinput8.dll` 和 `SudekiFix` 文件夹放进游戏目录）。
 2. 把本包的 `SudekiFix\mods\zh-CN` 文件夹放进游戏目录下的 `SudekiFix\mods\`。
 3. 卸载时删除 `SudekiFix\mods\zh-CN` 即可。
 

@@ -42,4 +42,4 @@ VA 0x42af30 依次挂载 `fonts\`、`data\fonts\`、`data\`、`gfx\`、`data\gfx
 
 ## SudekiFix 菜单文本
 
-SudekiFix 0.3.0 的设置页和按键页从模组文件夹的 `sudekifix_lang.ini` 读取译文（UTF-16 LE，带 BOM，`[Menu]` 段，`编号=译文`，每条最多 255 个字符）。译文在 `locales/zh-CN/sudekifix-menu.json`，构建时按游戏文本的规则插入断行空格，用字并入字库。编号以 Sudeki-Fix 仓库的 `src/menu_text.hpp` 为准。
+SudekiFix 的设置页和按键页从模组文件夹的 `sudekifix_lang.ini` 读取译文（UTF-16 LE，带 BOM，`[Menu]` 段，`编号=译文`，每条最多 255 个字符）。译文在 `locales/zh-CN/sudekifix-menu.json`，构建时按游戏文本的规则插入断行空格，用字并入字库。编号以 Sudeki-Fix 仓库的 `src/menu_text.hpp` 为准。

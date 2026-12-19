@@ -48,6 +48,12 @@ def main() -> int:
         bad += 1
         print("TOO LONG sudekifix_lang.ini")
     got.update({f"menu:{k}": v for k, v in ini.items()})
+    # The longest stock text has 507 characters; stay below 512 in case the
+    # engine copies texts through a buffer of that size.
+    for k, t in got.items():
+        if k.startswith(("ui:", "str:")) and len(t) > 507:
+            bad += 1
+            print(f"TOO LONG {k} {len(t)}")
     missing = {}
     for font in ("VERDANA_16", "VERDANA_18"):
         have = {g.char for g in Pdo.parse(b.get(f"{font}.PDO")).glyphs}
