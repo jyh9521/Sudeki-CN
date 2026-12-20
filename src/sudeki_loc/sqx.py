@@ -80,12 +80,5 @@ class Sqx:
             colour = np.divide(level[:, :, :3] * 255.0, a, out=np.zeros_like(level[:, :, :3]), where=a > 0)
             self._store(i, np.clip(np.rint(np.concatenate([colour, a], axis=2)), 0, 255).astype(np.uint8))
 
-    def set_palette(self, colours: np.ndarray) -> None:
-        """Replace the palette with up to 256 RGBA colours. Stored pixels keep
-        their index, so a full ``replace`` has to follow."""
-        pal = np.zeros((256, 4), np.uint8)
-        pal[:len(colours)] = colours[:, [2, 1, 0, 3]]
-        self.data[self.palette_offset:self.palette_offset + 1024] = pal.tobytes()
-
     def build(self) -> bytes:
         return bytes(self.data)
