@@ -3,7 +3,9 @@ SUDEKI_GAME points at the GOG install.
 
     python -m unittest discover -s tests
 """
+import json
 import os
+import re
 import struct
 import sys
 import unittest
@@ -133,6 +135,22 @@ class FontTest(unittest.TestCase):
             back, d = read_tga(write_tga(im, desc))
             self.assertEqual(d, desc)
             self.assertEqual(back.getpixel((0, 0)), (255, 0, 0, 255))
+
+
+class PunctuationTest(unittest.TestCase):
+    def test_scene_texts_end_with_a_stop(self):
+        """Subtitles and texts shown in scenes always end with punctuation."""
+        sys.path.insert(0, str(ROOT / "tools"))
+        from sudeki import CUTSCENE, SEEDS
+
+        strings = json.loads((SEEDS / "strings.json").read_text(encoding="utf-8"))
+        texts = {f"str:1:{i}": strings[f"str:1:{i}"] for i in CUTSCENE}
+        texts.update(json.loads((SEEDS / "speech.json").read_text(encoding="utf-8")))
+        # yes / no buttons and a signed letter
+        for k in ("sp:2177:1", "sp:2177:2", "sp:4551:0"):
+            del texts[k]
+        bad = [k for k, t in texts.items() if not re.sub(r"<[^>]*>", "", t).rstrip().endswith(tuple("。！？…—”）"))]
+        self.assertEqual(bad, [])
 
 
 @unittest.skipUnless(os.environ.get("SUDEKI_GAME"), "set SUDEKI_GAME to the install to run")

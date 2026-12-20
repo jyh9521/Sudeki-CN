@@ -43,6 +43,13 @@ MENU_INI = "sudekifix_lang.ini"  # texts of SudekiFix's own option pages
 # Letters, scripture and spoken placeholders outside the speech file.
 STORY = {"str:1:5646", "str:1:5781", "str:1:5782", "str:37:6507", "str:37:6516", "str:37:9315"}
 DIALOGUE = {"str:1:4557"}
+# Shown during scripted scenes. The game scripts (Data/SOLWORLDM.gex) pass
+# these ids to the subtitle box or to labels while a scene plays.
+CUTSCENE = {
+    4456, 4462, 4471, 4475, 4476, 4518, 4524, 4536, 4548, 4563, 4565, 4567, 4582, 4603, 4641, 4649, 4650, 4651, 4652,
+    4658, 4659, 4772, 4773, 4774, 4775, 4776, 4777, 5821, 5828, 6854, 6855, 6961, 6969, 6970, 6971, 6972, 7093, 7096,
+    7216, 7217, 7218, 7219, 7220, 8180, 8182, 9073, 9074, 9075,
+}
 
 # Table values the engine uses as resource names, never shown as text
 RESOURCE_NAME = re.compile(r"(SUI|Page_turn)_\w+|SUI_W%03d_Full")
@@ -69,7 +76,7 @@ def string_role(gid: int, sid: int, text: str) -> str:
     id_ = f"str:{gid}:{sid}"
     if id_ in STORY:
         return "story"
-    if id_ in DIALOGUE or gid == 1 and text.startswith("<colour='F0DC96'>"):
+    if id_ in DIALOGUE or gid == 1 and sid in CUTSCENE or gid == 1 and text.startswith("<colour='F0DC96'>"):
         return "dialogue"
     return "other"
 

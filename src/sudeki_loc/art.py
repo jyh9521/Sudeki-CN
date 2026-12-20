@@ -1,4 +1,5 @@
-"""Chinese lettering for the textures that contain text.
+"""Chinese lettering for the textures that contain text, and button icons
+sized for running text.
 
 ``locales/zh-CN/images.json`` lists each texture with its text, style and
 position. The images are drawn from the original texture of the user's own
@@ -11,7 +12,7 @@ from typing import Callable
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-from .sqx import Sqx
+from .sqx import PALETTE, Sqx
 
 SS = 4  # supersampling
 
@@ -224,7 +225,33 @@ def chart(tex: Sqx, font: str, item: dict, _load) -> np.ndarray:
     return _rgba(rgb, alpha)
 
 
-STYLES: dict[str, Callable] = {f.__name__: f for f in (menu, glow, number, banner, portrait, steel, chart)}
+def icon(tex: Sqx, _font: str, item: dict, load) -> np.ndarray:
+    """A button picture from another texture, scaled so that its longer side
+    has ``size`` pixels and centred. Text draws icons at texture size, so the
+    64x64 button textures do not fit into a line."""
+    src = load(item["from"]).pixels().astype(np.float64)
+    src[:, :, :3] *= src[:, :, 3:] / 255.0
+    ys, xs = np.nonzero(src[:, :, 3] > 8)
+    src = src[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    k = item["size"] / max(src.shape[:2])
+    w, h = round(src.shape[1] * k), round(src.shape[0] * k)
+    small = np.stack([np.asarray(Image.fromarray(src[:, :, c].astype(np.float32)).resize((w, h), Image.LANCZOS)) for c in range(4)], axis=2)
+    a = np.clip(small[:, :, 3:], 0, 255)
+    rgb = np.divide(small[:, :, :3] * 255.0, a, out=np.zeros_like(small[:, :, :3]), where=a > 0)
+    out = np.zeros((tex.height, tex.width, 4), np.uint8)
+    y, x = (tex.height - h) // 2, (tex.width - w) // 2
+    out[y:y + h, x:x + w] = np.clip(np.rint(np.concatenate([rgb, a], axis=2)), 0, 255)
+    out[out[:, :, 3] == 0] = 0
+    if tex.format == PALETTE:
+        colours = np.unique(out.reshape(-1, 4), axis=0)
+        if len(colours) > 256:
+            im = Image.fromarray(out, "RGBA").quantize(255, Image.Quantize.FASTOCTREE).convert("RGBA")
+            colours = np.unique(np.concatenate([np.asarray(im).reshape(-1, 4), np.zeros((1, 4), np.uint8)]), axis=0)
+        tex.set_palette(colours)
+    return out
+
+
+STYLES: dict[str, Callable] = {f.__name__: f for f in (menu, glow, number, banner, portrait, steel, chart, icon)}
 
 
 def draw(data: bytes, font: str, item: dict, load: Callable[[str], Sqx]) -> bytes:
