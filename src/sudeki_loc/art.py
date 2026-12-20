@@ -186,7 +186,45 @@ def steel(tex: Sqx, font: str, item: dict, load) -> np.ndarray:
     return _rgba(_over(rgb, metal, m), np.ones(shape))
 
 
-STYLES: dict[str, Callable] = {f.__name__: f for f in (menu, glow, number, banner, portrait, steel)}
+def _membrane(a: np.ndarray) -> np.ndarray:
+    """Smooth surface through the border of the patch."""
+    h, w = a.shape[:2]
+    y, x = np.mgrid[0:1:h * 1j, 0:1:w * 1j][:, :, :, None]
+    out = (a[:, :1] * (1 - x) + a[:, -1:] * x + a[:1] * (1 - y) + a[-1:] * y) / 2
+    for _ in range(600):
+        out[1:-1, 1:-1] = (out[:-2, 1:-1] + out[2:, 1:-1] + out[1:-1, :-2] + out[1:-1, 2:]) / 4
+        out[0], out[-1], out[:, 0], out[:, -1] = a[0], a[-1], a[:, 0], a[:, -1]
+    return out
+
+
+def chart(tex: Sqx, font: str, item: dict, _load) -> np.ndarray:
+    """Labels on a drawn map. ``patches`` covers old labels with the surface
+    around them, plus the grain found at an offset if one is given; ``erase`` empties
+    transparent areas."""
+    px = tex.pixels().astype(np.float64)
+    src = px.copy()
+    for x0, y0, x1, y1, *offset in item.get("patches", []):
+        px[y0:y1, x0:x1] = _membrane(src[y0:y1, x0:x1])
+        if offset:
+            dx, dy = offset
+            grain = src[y0 + dy:y1 + dy, x0 + dx:x1 + dx]
+            px[y0:y1, x0:x1] += grain - _membrane(grain)
+    for x0, y0, x1, y1 in item.get("erase", []):
+        px[y0:y1, x0:x1] = 0
+    rgb, alpha = np.clip(px[:, :, :3], 0, 255), px[:, :, 3] / 255.0
+    shape = alpha.shape
+    for part in item["parts"]:
+        one = {**item, "parts": [part]}
+        edge = np.clip(_blur(_mask(shape, font, one, item["edge"]), item.get("soft", 0.4)) * 1.15, 0, 1)
+        m = _mask(shape, font, one)
+        under = np.maximum(alpha, edge)
+        k = np.where(under > 0, edge / np.maximum(under, 1e-6), 0)
+        rgb = _over(_over(rgb, item["edge_colour"], k), part.get("colour", item["colour"]), m)
+        alpha = np.maximum(under, m)
+    return _rgba(rgb, alpha)
+
+
+STYLES: dict[str, Callable] = {f.__name__: f for f in (menu, glow, number, banner, portrait, steel, chart)}
 
 
 def draw(data: bytes, font: str, item: dict, load: Callable[[str], Sqx]) -> bytes:
