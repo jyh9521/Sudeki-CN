@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import sys
 import zipfile
@@ -26,7 +27,7 @@ from sudeki_loc import catalog as cat  # noqa: E402
 from sudeki_loc import game as G  # noqa: E402
 from sudeki_loc import wrap  # noqa: E402
 from sudeki_loc.font import FontStyle, Pdo, build_font, preview_text, read_tga, write_tga  # noqa: E402
-from sudeki_loc.texts import SpeechFile, StringBank, UiStrings  # noqa: E402
+from sudeki_loc.texts import Credits, LayoutFile, SpeechFile, StringBank, UiStrings, UiTable  # noqa: E402
 
 CATALOGS = ROOT / "locales" / "zh-CN" / "catalogs"
 SEEDS = ROOT / "locales" / "zh-CN" / "seeds"
@@ -40,6 +41,11 @@ MENU_INI = "sudekifix_lang.ini"  # texts of SudekiFix's own option pages
 # Letters, scripture and spoken placeholders outside the speech file.
 STORY = {"str:1:5646", "str:1:5781", "str:1:5782", "str:37:6507", "str:37:6516", "str:37:9315"}
 DIALOGUE = {"str:1:4557"}
+
+# Table values the engine uses as resource names, never shown as text
+RESOURCE_NAME = re.compile(r"(SUI|Page_turn)_\w+|SUI_W%03d_Full")
+KEEP_TABLE = {"SpSlash": "separator glyph", "IWantToDeleteThis": "developer placeholder"}
+CREDIT_HEADING = re.compile(r"<colour='\w+'>.*</colour>")
 
 GROUP_CONTEXT = {
     1: "Tutorial prompts, place names, journal and misc. text (mixed, roles to split)",
@@ -86,6 +92,10 @@ def _revision(game: Path) -> str:
     return "gog:" + ",".join(f"{r['path']}={r['sha256'][:12]}" for r in m["files"] if r["path"] in (G.FONTS_BAF, G.SOLDATA_BAF, G.SPEECH_EN))
 
 
+def _keep(key: str, text: str) -> str:
+    return "resource name used by the engine" if RESOURCE_NAME.fullmatch(text) else KEEP_TABLE.get(key, "")
+
+
 def extract_all(game: Path) -> dict[str, list[dict]]:
     fonts = G.read_fonts_baf(game)
     out: dict[str, list[dict]] = {}
@@ -94,6 +104,21 @@ def extract_all(game: Path) -> dict[str, list[dict]]:
         cat.entry(f"ui:{i:03d}", f"{G.SOLDATA_BAF}:{G.UI_EN}#{i}", "UI string (menus, prompts)", "other", s)
         for i, s in enumerate(ui.strings)
     ]
+    out["table"] = [
+        cat.entry(f"tab:{key}", f"{G.FONTS_BAF}:{G.UI_TABLE:#x}#{key}", "keyed UI text", "other", row[0], _keep(key, row[0]))
+        for _flag, key, row in UiTable.parse(fonts.get(G.UI_TABLE)).items
+    ]
+    out["layouts"] = [
+        cat.entry(f"ly:{m}:{o:x}", f"{G.SOLDATA_BAF}:{G.layout_name(m)}@{o:#x}", f"text in the {m} screen, at most 511 characters", "other", s, _keep("", s))
+        for m in G.LAYOUTS
+        for o, s in LayoutFile(G.read_soldata_entry(game, G.layout_name(m))).slots.items()
+    ]
+    out["credits"] = [
+        cat.entry(f"cr:{i:03d}", f"{G.FONTS_BAF}:{G.CREDITS}#{i}", "credits line", "other", s,
+                  "" if CREDIT_HEADING.fullmatch(s) or s.startswith("Uses ") else "name of a person")
+        for i, s in enumerate(Credits(fonts.get(G.CREDITS)).lines)
+    ]
+    out["exe"] = [cat.entry("exe:quit_prompt", f"SUDEKI.exe@rva {G.QUIT_PROMPT_RVA:#x}", "title screen quit question", "other", G.read_exe_text(game, G.QUIT_PROMPT_RVA))]
     sb = StringBank.parse(fonts.get(G.STRINGS_EN))
     out["strings"] = [
         cat.entry(
@@ -129,7 +154,7 @@ def cmd_extract(a) -> None:
 
 def cmd_export(a) -> None:
     """Write the translations as one seed file per catalog (no English text)."""
-    for name in ("ui", "strings", "speech"):
+    for name in cat.NAMES:
         c = cat.load(CATALOGS / f"{name}.json")
         seed = {e["id"]: e["target"] for e in c["strings"] if e["disposition"] == "translated"}
         (SEEDS / f"{name}.json").write_text(json.dumps(seed, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
@@ -140,7 +165,7 @@ def cmd_import(a) -> None:
     """Fill targets from a JSON object {id: target}; marks them draft."""
     seed = json.loads(Path(a.file).read_text(encoding="utf-8"))
     left = dict(seed)
-    for name in ("ui", "strings", "speech"):
+    for name in cat.NAMES:
         path = CATALOGS / f"{name}.json"
         c = cat.load(path)
         n = 0
@@ -173,8 +198,8 @@ def cmd_build(a) -> None:
     game = Path(a.game)
     out = Path(a.out)
     spec = json.loads(FONT_SPEC.read_text(encoding="utf-8"))
-    cats = {n: cat.load(CATALOGS / f"{n}.json") for n in ("ui", "strings", "speech")}
-    tr = {n: cat.targets(c) for n, c in cats.items() if c}
+    cats = {n: cat.load(CATALOGS / f"{n}.json") for n in cat.NAMES}
+    tr = {n: cat.targets(c) for n, c in cats.items()}
     fonts = G.read_fonts_baf(game)
 
     ui = UiStrings.parse(G.read_soldata_entry(game, G.UI_EN))
@@ -185,6 +210,24 @@ def cmd_build(a) -> None:
             ui.strings[i] = _encode(t)
             n_ui += 1
     fonts.put(G.UI_EN, ui.build())
+
+    # U+0020 has no width in the localized fonts, so texts that stay English
+    # go through the same encoding as translations.
+    def final(name: str, id_: str, source: str) -> str:
+        return _encode(tr[name].get(id_, source))
+
+    table = UiTable.parse(fonts.get(G.UI_TABLE))
+    for _flag, key, row in table.items:
+        row[0] = final("table", f"tab:{key}", row[0])
+    fonts.put(G.UI_TABLE, table.build())
+    for menu in G.LAYOUTS:
+        layout = LayoutFile(G.read_soldata_entry(game, G.layout_name(menu)))
+        for o, s in list(layout.slots.items()):
+            layout.put(o, final("layouts", f"ly:{menu}:{o:x}", s))
+        fonts.put(G.layout_name(menu), layout.build())
+    credit = Credits(fonts.get(G.CREDITS))
+    credit.lines = [final("credits", f"cr:{i:03d}", s) for i, s in enumerate(credit.lines)]
+    fonts.put(G.CREDITS, credit.build())
 
     sb = StringBank.parse(fonts.get(G.STRINGS_EN))
     m = {}
@@ -202,6 +245,7 @@ def cmd_build(a) -> None:
     n_sp = sf.replace(m)
 
     chars = collect_chars(t for d in tr.values() for t in d.values())
+    chars |= collect_chars(e["source"] for c in cats.values() for e in c["strings"] if e["disposition"] == "keep_source")
     menu = json.loads(MENU_TEXT.read_text(encoding="utf-8"))
     chars |= collect_chars(menu.values())
     chars.update(spec.get("extra_chars", ""))
@@ -210,7 +254,7 @@ def cmd_build(a) -> None:
         raise SystemExit(f"{spec['font_file']} is not the pinned font version")
     if not PLUGIN.is_file():
         raise SystemExit("run tools/build-plugin.ps1 first")
-    report = {"ui": n_ui, "strings": n_str, "speech": n_sp, "menu": len(menu), "chars": len(chars), "fonts": {}}
+    report = {**{n: len(tr[n]) for n in cat.NAMES}, "strings": n_str, "speech": n_sp, "menu": len(menu), "chars": len(chars), "fonts": {}}
     for name in G.FONTS:
         st = spec["styles"][name]
         pdo = Pdo.parse(fonts.get(f"{name}.PDO"))

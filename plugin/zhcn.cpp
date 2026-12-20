@@ -10,6 +10,10 @@
 //
 // The upper halves of both registers are already zero at that point. Only the
 // running process is changed, not SUDEKI.exe.
+//
+// The title screen's quit question is a constant of the executable (pushed at
+// VA 0x4a23be). Its pointer is redirected to the text below. U+0020 marks the
+// places where a line may break; the fonts give it no width.
 #include <windows.h>
 
 #include <cstring>
@@ -29,6 +33,32 @@ const Patch kPatches[] = {
     {0x1f7611, {0x0f, 0xb7, 0xff}, {0x03, 0xff, 0x90}},
 };
 
+const unsigned int kQuitPushRva = 0x0a23be;  // push offset text
+const unsigned int kQuitTextRva = 0x2cb19c;
+const wchar_t kQuitText[] = L"确 定 要 退 出 吗？";
+
+bool Write(unsigned char* at, const void* data, size_t size) {
+    DWORD old = 0;
+    if (!VirtualProtect(at, size, PAGE_EXECUTE_READWRITE, &old)) return false;
+    memcpy(at, data, size);
+    VirtualProtect(at, size, old, &old);
+    FlushInstructionCache(GetCurrentProcess(), at, size);
+    return true;
+}
+
+// A missing quit question is not worth losing the font over, so a mismatch
+// is only logged.
+void PatchQuitText(unsigned char* base, const SudekiFixApi* api) {
+    unsigned char* at = base + kQuitPushRva;
+    const unsigned char* want = base + kQuitTextRva;
+    if (at[0] != 0x68 || memcmp(at + 1, &want, 4) != 0) {
+        api->log("zh-CN: quit question not found at rva %x", kQuitPushRva);
+        return;
+    }
+    const wchar_t* text = kQuitText;
+    if (!Write(at + 1, &text, 4)) api->log("zh-CN: cannot patch rva %x (%lu)", kQuitPushRva, GetLastError());
+}
+
 }  // namespace
 
 extern "C" __declspec(dllexport) BOOL __cdecl SudekiFixModInit(const SudekiFixApi* api) {
@@ -41,15 +71,12 @@ extern "C" __declspec(dllexport) BOOL __cdecl SudekiFixModInit(const SudekiFixAp
         }
     }
     for (const Patch& p : kPatches) {
-        DWORD old = 0;
-        if (!VirtualProtect(base + p.rva, 3, PAGE_EXECUTE_READWRITE, &old)) {
+        if (!Write(base + p.rva, p.to, 3)) {
             api->log("zh-CN: cannot patch rva %x (%lu)", p.rva, GetLastError());
             return FALSE;
         }
-        memcpy(base + p.rva, p.to, 3);
-        VirtualProtect(base + p.rva, 3, old, &old);
     }
-    FlushInstructionCache(GetCurrentProcess(), base + kPatches[0].rva, 0x40);
+    PatchQuitText(base, api);
     api->log("zh-CN: high resolution font enabled");
     return TRUE;
 }

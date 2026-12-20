@@ -7,6 +7,7 @@
 #include <cstdarg>
 #include <cstdio>
 #include <cstring>
+#include <cwchar>
 
 #include "sudekifix_api.h"
 
@@ -35,7 +36,18 @@ int main(int argc, char** argv) {
     api.log = &Log;
     if (!init || init(&api)) return puts("FAIL: patched unknown code"), 1;
     memcpy(self + rva, reinterpret_cast<unsigned char*>(game) + rva, size);
+    // the quit question: same instruction, pointer as the loader would relocate it
+    auto* push = self + 0xa23be;
+    const unsigned char* game_push = reinterpret_cast<unsigned char*>(game) + 0xa23be;
+    const unsigned char* text = self + 0x2cb19c;
+    push[0] = game_push[0];
+    memcpy(push + 1, &text, 4);
+    const wchar_t* shown = nullptr;
+    memcpy(&shown, game_push + 1, 4);
+    if (wcscmp(shown, L"Are you sure you want to quit?") != 0) return puts("FAIL: wrong address of the quit question"), 1;
     if (!init(&api)) return puts("FAIL: declined the real code"), 1;
+    memcpy(&shown, push + 1, 4);
+    if (push[0] != 0x68 || shown[0] != 0x786e) return puts("FAIL: quit question not replaced"), 1;
 
     const unsigned char* orig = reinterpret_cast<unsigned char*>(game) + rva;
     int changed = 0;

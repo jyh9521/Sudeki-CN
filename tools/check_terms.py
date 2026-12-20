@@ -11,10 +11,15 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from sudeki_loc.catalog import NAMES  # noqa: E402
+
 LOCALE = ROOT / "locales" / "zh-CN"
 MARKUP = re.compile(r"<[^>]*>")
 
@@ -29,7 +34,7 @@ def main() -> int:
     pattern = re.compile(rf"(?<![\w-])({alternatives})(?:e?s)?(?![\w-])")
     bad = defaultdict(list)
     uses = 0
-    for name in ("ui", "strings", "speech"):
+    for name in NAMES:
         for e in json.loads((LOCALE / "catalogs" / f"{name}.json").read_text(encoding="utf-8"))["strings"]:
             if e["disposition"] != "translated" or e["source"] == e["target"]:
                 continue
