@@ -268,7 +268,7 @@
 | South Courtyard | 南庭院 |  |  |
 | Spirit Canyon | 灵魂峡谷 |  |  |
 | Storage Room | 储藏室 |  |  |
-| Sudeki | Sudeki | 游戏、存档 |  |
+| Sudeki | 苏德基 | Sudeki、游戏、存档 | 世界名；制作名单里指游戏名时保留 Sudeki |
 | Temple of Mo | 莫之神殿 |  |  |
 | The Countryside | 乡野 |  |  |
 | The Grotto | 洞窟 |  |  |

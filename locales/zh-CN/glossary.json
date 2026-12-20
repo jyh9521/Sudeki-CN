@@ -1301,12 +1301,14 @@
   },
   {
    "source": "Sudeki",
-   "preferred": "Sudeki",
+   "preferred": "苏德基",
    "category": "place",
    "allow": [
+    "Sudeki",
     "游戏",
     "存档"
-   ]
+   ],
+   "note": "世界名；制作名单里指游戏名时保留 Sudeki"
   },
   {
    "source": "Temple of Mo",
