@@ -2,7 +2,7 @@
 
 适用于 GOG 版《Sudeki》（英文安装）。汉化以 [SudekiFix](https://github.com/jyh9521/Sudeki-Fix) 模组的形式加载：文件放在 `SudekiFix\mods\zh-CN\`，不改动游戏原文件。
 
-标题菜单、设置、游戏内菜单、物品、任务、地图、教程、怪物图鉴、制作名单和全部对话字幕都已有中文初稿，带字的图片也已重画，SudekiFix 的设置页和按键页也有中文。过场动画没有字幕。译名见 [名词表](locales/zh-CN/glossary.json)，收录范围见 [覆盖清单](docs/COVERAGE.md)，测试情况见 [模组 007](docs/MOD_007.md)，其他限制见 [已知问题](docs/KNOWN_ISSUES.md)。
+标题菜单、设置、游戏内菜单、物品、任务、地图、教程、怪物图鉴、制作名单和全部对话字幕都已有中文初稿，带字的图片也已重画，SudekiFix 的设置页和按键页也有中文。过场动画没有字幕。译名见 [名词表](locales/zh-CN/GLOSSARY.md)，收录范围见 [覆盖清单](docs/COVERAGE.md)，测试情况见 [模组 007](docs/MOD_007.md)，其他限制见 [已知问题](docs/KNOWN_ISSUES.md)。
 
 ## 环境
 

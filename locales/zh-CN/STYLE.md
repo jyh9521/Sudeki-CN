@@ -4,7 +4,7 @@
 
 ## 名词表
 
-专有名词和系统用语以 [glossary.json](glossary.json) 为准，分为人物、地点、怪物、物品、技能、连招、状态、系统用语和背景概念。`preferred` 是标准译名，`allow` 是动词用法或并非专名时允许的写法。改译名时先改名词表，再运行 `python tools/check_terms.py` 找出需要跟着改的译文。
+专有名词和系统用语以 [glossary.json](glossary.json) 为准，分为人物、地点、怪物、物品、技能、连招、状态、系统用语和背景概念。`preferred` 是标准译名，`allow` 是动词用法或并非专名时允许的写法。改译名时先改名词表，再运行 `python tools/check_terms.py` 找出需要跟着改的译文，并用 `python tools/glossary_doc.py` 更新便于阅读的 [GLOSSARY.md](GLOSSARY.md)。
 
 ## 写法
 
