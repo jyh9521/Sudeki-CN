@@ -56,7 +56,7 @@ def main() -> int:
     raw = (mod / "sudekifix_lang.ini").read_bytes()
     lines = raw[2:].decode("utf-16-le").splitlines()
     ini = dict(line.split("=", 1) for line in lines[1:])
-    if raw[:2] != b"\xff\xfe" or lines[0] != "[Menu]" or {k: v if k.startswith(("Quit.", "Quick.")) else wrap.decode(v) for k, v in ini.items()} != menu:
+    if raw[:2] != b"\xff\xfe" or lines[0] != "[Menu]" or {k: v if k.startswith(("Quit.", "Quick.", "Font")) else wrap.decode(v) for k, v in ini.items()} != menu:
         bad += 1
         print("MISMATCH sudekifix_lang.ini")
     if max(map(len, ini.values())) > 255:  # SudekiFix reads 255 characters
@@ -74,6 +74,11 @@ def main() -> int:
         if not b.has(name) or Sqx(b.get(name)).mips < 1:
             bad += 1
             print("MISSING", name)
+    for p in (ROOT / "locales" / "zh-CN" / "subtitles").glob("*.srt"):
+        q = mod / "subtitles" / p.name
+        if not q.exists() or q.read_bytes() != p.read_bytes():
+            bad += 1
+            print("MISMATCH", p.name)
     missing = {}
     for font in ("VERDANA_16", "VERDANA_18"):
         have = {g.char for g in Pdo.parse(b.get(f"{font}.PDO")).glyphs}

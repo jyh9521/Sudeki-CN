@@ -34,11 +34,12 @@ CATALOGS = ROOT / "locales" / "zh-CN" / "catalogs"
 SEEDS = ROOT / "locales" / "zh-CN" / "seeds"
 MANIFEST = ROOT / "docs" / "input-manifest.json"
 FONT_SPEC = ROOT / "locales" / "zh-CN" / "font.json"
+SUBTITLES = ROOT / "locales" / "zh-CN" / "subtitles"
 IMAGES = ROOT / "locales" / "zh-CN" / "images.json"
 MENU_TEXT = ROOT / "locales" / "zh-CN" / "sudekifix-menu.json"
 MOD_DIR = "SudekiFix/mods/zh-CN"
 PLUGIN = ROOT / "build" / "plugin" / "zhcn.dll"
-PLAIN_TEXT = ("Quit.", "Quick.")  # drawn with a Windows font, where wrap points would show as spaces
+PLAIN_TEXT = ("Quit.", "Quick.", "Font")  # drawn with a Windows font, where wrap points would show as spaces
 MENU_INI = "sudekifix_lang.ini"  # texts of SudekiFix's own option pages
 
 # Letters, scripture and spoken placeholders outside the speech file.
@@ -314,9 +315,10 @@ def cmd_build(a) -> None:
     (mod / G.SPEECH_EN).write_bytes(sf.build())
     shutil.copyfile(ROOT / "mod" / "mod.ini", mod / "mod.ini")
     (mod / MENU_INI).write_bytes(menu_ini(menu))
+    shutil.copytree(SUBTITLES, mod / "subtitles")
     shutil.copyfile(PLUGIN, mod / PLUGIN.name)
     shutil.copyfile(ROOT / spec["license_file"], mod / "FONT-LICENSE.txt")
-    files = ["mod.ini", PLUGIN.name, "FONT-LICENSE.txt", MENU_INI, G.FONTS_BAF, G.SPEECH_EN]
+    files = ["mod.ini", PLUGIN.name, "FONT-LICENSE.txt", MENU_INI, G.FONTS_BAF, G.SPEECH_EN, *(f"subtitles/{p.name}" for p in sorted(SUBTITLES.glob("*.srt")))]
     sums = [f"{G.sha256_file(mod / rel)}  {MOD_DIR}/{rel}" for rel in files]
     (out / "SHA256SUMS.txt").write_text("\n".join(sums) + "\n", encoding="utf-8", newline="\n")
     (out / "build-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
