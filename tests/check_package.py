@@ -56,7 +56,7 @@ def main() -> int:
     raw = (mod / "sudekifix_lang.ini").read_bytes()
     lines = raw[2:].decode("utf-16-le").splitlines()
     ini = dict(line.split("=", 1) for line in lines[1:])
-    if raw[:2] != b"\xff\xfe" or lines[0] != "[Menu]" or {k: v if k == "Quit.Question" else wrap.decode(v) for k, v in ini.items()} != menu:
+    if raw[:2] != b"\xff\xfe" or lines[0] != "[Menu]" or {k: v if k.startswith(("Quit.", "Quick.")) else wrap.decode(v) for k, v in ini.items()} != menu:
         bad += 1
         print("MISMATCH sudekifix_lang.ini")
     if max(map(len, ini.values())) > 255:  # SudekiFix reads 255 characters

@@ -49,6 +49,8 @@
  "Key.QuickSkill3": "快捷技能 3",
  "Key.QuickSkill4": "快捷技能 4",
  "Key.QuickSkill5": "快捷技能 5",
+ "Key.QuickSave": "快速存档",
+ "Key.QuickLoad": "快速读档",
  "Value.On": "开",
  "Value.Off": "关",
  "Value.Open": "打开",
@@ -61,5 +63,12 @@
  "Value.Windowed": "窗口",
  "Value.PressKey": "请按新按键",
  "Value.NoKey": "无",
- "Quit.Question": "要退出到 Windows 吗？上次存档后的进度将会丢失。"
+ "Quit.Question": "要退出到 Windows 吗？上次存档后的进度将会丢失。",
+ "Quick.Saved": "快速存档完成",
+ "Quick.Failed": "快速存档失败",
+ "Quick.Combat": "战斗中无法存档",
+ "Quick.Moving": "停下后才能存档",
+ "Quick.NotNow": "现在无法存档",
+ "Quick.NoLoadNow": "现在无法读档",
+ "Quick.NoSave": "没有找到快速存档"
 }
