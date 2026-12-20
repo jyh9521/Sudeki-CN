@@ -38,6 +38,7 @@ IMAGES = ROOT / "locales" / "zh-CN" / "images.json"
 MENU_TEXT = ROOT / "locales" / "zh-CN" / "sudekifix-menu.json"
 MOD_DIR = "SudekiFix/mods/zh-CN"
 PLUGIN = ROOT / "build" / "plugin" / "zhcn.dll"
+DIALOG_TEXT = {"Quit.Question"}  # shown in a Windows dialog, which draws the wrap points as spaces
 MENU_INI = "sudekifix_lang.ini"  # texts of SudekiFix's own option pages
 
 # Letters, scripture and spoken placeholders outside the speech file.
@@ -82,7 +83,7 @@ def string_role(gid: int, sid: int, text: str) -> str:
 
 
 def menu_ini(menu: dict[str, str]) -> bytes:
-    lines = ["[Menu]"] + [f"{k}={_encode(t)}" for k, t in menu.items()]
+    lines = ["[Menu]"] + [f"{k}={t if k in DIALOG_TEXT else _encode(t)}" for k, t in menu.items()]
     return b"\xff\xfe" + ("\r\n".join(lines) + "\r\n").encode("utf-16-le")
 
 

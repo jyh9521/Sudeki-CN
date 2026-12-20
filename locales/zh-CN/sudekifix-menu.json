@@ -9,6 +9,8 @@
  "AntiAliasing.Info": "平滑锯齿边缘，下次启动游戏时生效。",
  "Anisotropy": "各向异性过滤",
  "Anisotropy.Info": "让远处的贴图保持清晰",
+ "Shadows": "阴影分辨率",
+ "Shadows.Info": "数值越高，阴影边缘越平滑，立即生效。",
  "VSync": "垂直同步（重启生效）",
  "VSync.Info": "防止画面撕裂，下次启动游戏时生效。",
  "FPSLimit": "帧率上限",
@@ -52,10 +54,12 @@
  "Value.Open": "打开",
  "Value.Default": "默认",
  "Value.Custom": "自定义",
+ "Value.Original": "原版",
  "Value.Desktop": "桌面",
  "Value.Fullscreen": "全屏",
  "Value.Borderless": "无边框",
  "Value.Windowed": "窗口",
  "Value.PressKey": "请按新按键",
- "Value.NoKey": "无"
+ "Value.NoKey": "无",
+ "Quit.Question": "要退出到 Windows 吗？上次存档后的进度将会丢失。"
 }
