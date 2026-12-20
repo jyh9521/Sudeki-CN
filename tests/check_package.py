@@ -14,6 +14,7 @@ from sudeki_loc import catalog, wrap  # noqa: E402
 from sudeki_loc import game as G  # noqa: E402
 from sudeki_loc.baf import Baf  # noqa: E402
 from sudeki_loc.font import Pdo  # noqa: E402
+from sudeki_loc.sqx import Sqx  # noqa: E402
 from sudeki_loc.texts import Credits, LayoutFile, SpeechFile, StringBank, UiStrings, UiTable  # noqa: E402
 
 
@@ -68,6 +69,11 @@ def main() -> int:
         if k.startswith(("ui:", "str:", "tab:", "ly:")) and len(t) > 507:
             bad += 1
             print(f"TOO LONG {k} {len(t)}")
+    images = json.loads((ROOT / "locales" / "zh-CN" / "images.json").read_text(encoding="utf-8"))
+    for name in images:
+        if not b.has(name) or Sqx(b.get(name)).mips < 1:
+            bad += 1
+            print("MISSING", name)
     missing = {}
     for font in ("VERDANA_16", "VERDANA_18"):
         have = {g.char for g in Pdo.parse(b.get(f"{font}.PDO")).glyphs}
@@ -79,7 +85,7 @@ def main() -> int:
         miss = sorted(c for c in need if ord(c) not in have and c not in known)
         if miss:
             missing[font] = "".join(miss)
-    print(f"entries {n}, shipped translations {shipped}, mismatches {bad}")
+    print(f"entries {n}, shipped translations {shipped}, images {len(images)}, mismatches {bad}")
     print(f"glyphs missing: {missing or 'none'}")
     return 1 if bad or missing else 0
 

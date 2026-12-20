@@ -1,0 +1,23 @@
+{
+ "SFE_OPTION1.SQX": {"source": "Continue Game", "style": "menu", "weight": 0.5, "parts": [{"text": "继续游戏", "size": 42, "spacing": 6, "x": 256, "y": 32}]},
+ "SFE_OPTION2.SQX": {"source": "New Game", "style": "menu", "weight": 0.5, "parts": [{"text": "新游戏", "size": 42, "spacing": 6, "x": 256, "y": 32}]},
+ "SFE_OPTION3.SQX": {"source": "Options", "style": "menu", "weight": 0.5, "parts": [{"text": "选项", "size": 42, "spacing": 10, "x": 256, "y": 32}]},
+ "SFE_OPTION3_G.SQX": {"source": "Options (greyed out)", "style": "menu", "weight": 0.5, "opacity": 0.5, "parts": [{"text": "选项", "size": 42, "spacing": 10, "x": 256, "y": 32}]},
+ "SFE_OPTION4.SQX": {"source": "Credits", "style": "menu", "weight": 0.5, "parts": [{"text": "制作名单", "size": 42, "spacing": 6, "x": 256, "y": 32}]},
+ "SFE_OPTION5.SQX": {"source": "Quit", "style": "menu", "weight": 0.5, "parts": [{"text": "退出", "size": 42, "spacing": 10, "x": 256, "y": 32}]},
+ "SFE_OPTION_QUIT.SQX": {"source": "Quit", "style": "menu", "weight": 0.5, "parts": [{"text": "退出", "size": 42, "spacing": 10, "x": 256, "y": 32}]},
+ "SFE_OPTION_START.SQX": {"source": "Press START", "style": "glow", "weight": 0.4, "parts": [{"text": "按 START 开始", "size": 40, "spacing": 2, "x": 256, "y": 31}]},
+ "SFE_COPYRIGHT.SQX": {"source": "© 2004 Microsoft Corporation. All rights reserved.", "style": "glow", "halo": 1.6, "weight": 0.1, "colour": [248, 225, 179], "parts": [{"text": "© 2004 Microsoft Corporation", "size": 15, "x": 128, "y": 25}, {"text": "保留所有权利", "size": 16, "spacing": 1, "x": 128, "y": 43}]},
+ "STARTUP01.SQX": {"source": "Tal", "style": "portrait", "weight": 0.3, "clear": [80, 400, 158, 476], "plate": "STARTUP01_JAP.SQX", "parts": [{"text": "塔尔", "size": 54, "x": 48, "y": 438, "anchor": "left"}]},
+ "STARTUP02.SQX": {"source": "Ailish", "style": "portrait", "weight": 0.3, "clear": [56, 398, 190, 476], "line": [158, 166], "threshold": 40, "parts": [{"text": "艾丽什", "size": 48, "x": 12, "y": 438, "anchor": "left"}]},
+ "STARTUP03.SQX": {"source": "Buki", "style": "portrait", "weight": 0.3, "clear": [56, 398, 182, 476], "line": [158, 166], "threshold": 40, "parts": [{"text": "布琪", "size": 54, "x": 46, "y": 438, "anchor": "left"}]},
+ "STARTUP04.SQX": {"source": "Elco", "style": "portrait", "weight": 0.3, "clear": [64, 400, 200, 476], "plate": "STARTUP04_JAP.SQX", "parts": [{"text": "艾尔科", "size": 48, "x": 12, "y": 438, "anchor": "left"}]},
+ "SCREEN_GAMEOVER.SQX": {"source": "Game Over", "style": "steel", "weight": 1.2, "clear": [0, 120, 660, 290], "ornament": [232, 396], "align_below": 300, "plates": ["SCREEN_GAMEOVER_FRE.SQX", "SCREEN_GAMEOVER_GER.SQX", "SCREEN_GAMEOVER_SPA.SQX", "SCREEN_GAMEOVER_ITA.SQX"], "parts": [{"text": "游戏", "size": 92, "spacing": 12, "x": 186, "y": 214}, {"text": "结束", "size": 92, "spacing": 12, "x": 456, "y": 214}]},
+ "SUI_HEALTHNUMBER_EXP.SQX": {"source": "EXP", "style": "number", "weight": 0.35, "parts": [{"text": "经验", "size": 24, "x": 32, "y": 16}]},
+ "SUI_HEALTHNUMBER_LEVELUP.SQX": {"source": "LEVEL UP!", "style": "number", "weight": 0.5, "parts": [{"text": "升级！", "size": 34, "x": 70, "y": 32}]},
+ "SUI_TITLE_AKLORIANSIEGEOGRE.SQX": {"source": "Aklorian Siege Ogre", "style": "banner", "weight": 0.3, "plate": "SUI_TITLE_KRENN5002.SQX", "clear": [160, 354], "parts": [{"text": "阿克洛里亚攻城食人魔", "size": 30, "spacing": 2, "x": 256, "y": 32}]},
+ "SUI_MUNGOTITLE.SQX": {"source": "Aklorian Siege Ogre", "style": "banner", "weight": 0.3, "plate": "SUI_TITLE_KRENN5002.SQX", "clear": [160, 354], "parts": [{"text": "阿克洛里亚攻城食人魔", "size": 30, "spacing": 2, "x": 256, "y": 32}]},
+ "SUI_TITLE_KRENN5002.SQX": {"source": "Krenn 5002", "style": "banner", "weight": 0.3, "clear": [160, 354], "parts": [{"text": "克伦 5002", "size": 32, "spacing": 2, "x": 256, "y": 32}]},
+ "SUI_TABS_QTY.SQX": {"source": "Qty", "style": "number", "weight": 0.1, "parts": [{"text": "数量", "size": 14, "x": 16, "y": 8}]},
+ "SUI_TABS_FL.SQX": {"source": "Fl", "style": "number", "weight": 0.1, "parts": [{"text": "金钱", "size": 14, "x": 16, "y": 8}]}
+}

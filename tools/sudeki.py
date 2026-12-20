@@ -23,16 +23,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from sudeki_loc import catalog as cat  # noqa: E402
+from sudeki_loc import art, catalog as cat  # noqa: E402
 from sudeki_loc import game as G  # noqa: E402
 from sudeki_loc import wrap  # noqa: E402
 from sudeki_loc.font import FontStyle, Pdo, build_font, preview_text, read_tga, write_tga  # noqa: E402
+from sudeki_loc.sqx import Sqx  # noqa: E402
 from sudeki_loc.texts import Credits, LayoutFile, SpeechFile, StringBank, UiStrings, UiTable  # noqa: E402
 
 CATALOGS = ROOT / "locales" / "zh-CN" / "catalogs"
 SEEDS = ROOT / "locales" / "zh-CN" / "seeds"
 MANIFEST = ROOT / "docs" / "input-manifest.json"
 FONT_SPEC = ROOT / "locales" / "zh-CN" / "font.json"
+IMAGES = ROOT / "locales" / "zh-CN" / "images.json"
 MENU_TEXT = ROOT / "locales" / "zh-CN" / "sudekifix-menu.json"
 MOD_DIR = "SudekiFix/mods/zh-CN"
 PLUGIN = ROOT / "build" / "plugin" / "zhcn.dll"
@@ -194,6 +196,24 @@ def collect_chars(texts) -> set[str]:
     return s
 
 
+def save_image_previews(game: Path, fonts, images: dict, folder: Path) -> None:
+    """Original (left) and localized texture (right), every mip level."""
+    from PIL import Image
+
+    folder.mkdir(parents=True, exist_ok=True)
+    for name in images:
+        pair = [Sqx(G.read_soldata_entry(game, name)), Sqx(fonts.get(name))]
+        w, h = pair[0].width, sum(lv[2] for lv in pair[0].levels)
+        sheet = Image.new("RGB", (2 * w + 8, h), (70, 90, 120))
+        for i, tex in enumerate(pair):
+            y = 0
+            for lv in range(tex.mips):
+                im = Image.fromarray(tex.pixels(lv).copy(), "RGBA")
+                sheet.paste(im, (i * (w + 8), y), im)
+                y += im.height
+        sheet.save(folder / f"{Path(name).stem}.png")
+
+
 def cmd_build(a) -> None:
     game = Path(a.game)
     out = Path(a.out)
@@ -268,6 +288,14 @@ def cmd_build(a) -> None:
         if a.preview:
             nimg.crop((0, 0, nimg.width, min(nimg.height, info["used_height"] + 4))).save(out / f"preview-{name}.png")
             preview_text(npdo, nimg).save(out / f"sample-{name}.png")
+
+    images = json.loads(IMAGES.read_text(encoding="utf-8"))
+    for name, item in images.items():
+        new = art.draw(G.read_soldata_entry(game, name), str(font_path), item, lambda n: Sqx(G.read_soldata_entry(game, n)))
+        fonts.put(name, new)
+    report["images"] = len(images)
+    if a.preview:
+        save_image_previews(game, fonts, images, out / "images")
 
     # SudekiFix mod layout: files mirror the game folder
     mod = out / MOD_DIR
