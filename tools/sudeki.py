@@ -39,7 +39,7 @@ IMAGES = ROOT / "locales" / "zh-CN" / "images.json"
 MENU_TEXT = ROOT / "locales" / "zh-CN" / "sudekifix-menu.json"
 MOD_DIR = "SudekiFix/mods/zh-CN"
 PLUGIN = ROOT / "build" / "plugin" / "zhcn.dll"
-PLAIN_TEXT = ("Quit.", "Quick.", "Font")  # drawn with a Windows font, where wrap points would show as spaces
+PLAIN_TEXT = ("Quit.", "Font")  # drawn with a Windows font, where wrap points would show as spaces
 MENU_INI = "sudekifix_lang.ini"  # texts of SudekiFix's own option pages
 
 # Letters, scripture and spoken placeholders outside the speech file.
