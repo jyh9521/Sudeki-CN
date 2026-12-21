@@ -37,6 +37,8 @@
  "SkipIntro.Info": "不播放标志和开场动画，直接进入标题画面。",
  "Mods": "模组（重启生效）",
  "Mods.Info": "加载 SudekiFix\\mods 中的文件夹，下次启动游戏时生效。",
+ "ModOptions": "模组选项",
+ "ModOptions.Info": "模组插件添加的设置，改动保存在各模组的 mod.ini 里。",
  "Key.Info": "按回车键，再按新的按键。按 Esc 保留原来的按键，按 F4 恢复所有按键。",
  "Key.Forward": "向前移动",
  "Key.Back": "向后移动",

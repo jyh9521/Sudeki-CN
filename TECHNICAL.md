@@ -10,6 +10,12 @@
 
 VA 0x42af30 依次挂载 `fonts\`、`data\fonts\`、`data\`、`gfx\`、`data\gfx\`、`SOLData.baf`、`Fonts.baf`，用手柄时再加 `controller\`、`controller.baf`。`Fonts.baf` 中的 `Strings.1.dat` 是比 `SOLData.baf` 更新的版本（含手柄提示），因此推断后挂载者优先。`controller.baf` 不含文字或字体条目。
 
+2026-12-21 在 SudekiFix 里核对了代码：每次挂载由 VA 0x520860 插到列表最前，查找（VA 0x5ba350）从列表头开始，所以实际顺序是 `controller.baf` → `controller\` → `Fonts.baf` → `SOLData.baf` → 各散文件目录，后挂载者优先得到确认（见 Sudeki-Fix 的 `docs/TECHNICAL.md`）。
+
+### 是否改用 SudekiFix 0.10.0 的条目覆盖
+
+SudekiFix 0.10.0 起，模组可以只放单个封包条目（`mods\zh-CN\Fonts.baf\Strings.1.dat`）。评估结论：汉化暂不改。汉化版 `Fonts.baf` 有 48 个条目，其中 39 个是改动或新增的（含 32 个从 SOLData.baf 搬来的条目），共 71.6 MB；整包 76.9 MB，改成条目只小约 7%。整包替换在 0.10.0 下仍然可用，其他模组的条目会合进汉化的 `Fonts.baf`，可以共存。改用条目覆盖需要玩家升级到 0.10.0，等以后发布新的汉化包时再考虑。
+
 ## BAF 封包
 
 - 数据块按 0x800 对齐，零填充。
