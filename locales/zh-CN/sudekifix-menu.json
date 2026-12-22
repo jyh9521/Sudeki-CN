@@ -13,6 +13,8 @@
  "Anisotropy.Info": "让远处的贴图保持清晰",
  "Shadows": "阴影分辨率",
  "Shadows.Info": "数值越高，阴影边缘越平滑，立即生效。",
+ "Brightness": "画面亮度",
+ "Brightness.Info": "数值越高，暗处越亮，纯黑和纯白不变。100% 为原版亮度，立即生效。",
  "VSync": "垂直同步（重启生效）",
  "VSync.Info": "防止画面撕裂，下次启动游戏时生效。",
  "FPSLimit": "帧率上限",
