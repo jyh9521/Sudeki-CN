@@ -9,7 +9,7 @@
 | 格式 / 封包 / 字体 | [技术说明](TECHNICAL.md) |
 | 翻译 / 回填 | [中文风格](locales/zh-CN/STYLE.md)、[名词表](locales/zh-CN/glossary.json)、`locales/zh-CN/catalogs/*.json`（基准数据合同 v1） |
 | 构建 / 安装 | [README](README.md)、`tools/sudeki.py`、`mod/mod.ini` |
-| 验证记录 | [PoC 001](docs/POC_001.md)、[模组 002](docs/MOD_002.md)、[模组 003](docs/MOD_003.md)、[模组 004](docs/MOD_004.md)、[模组 005](docs/MOD_005.md)、[模组 006](docs/MOD_006.md)、[模组 007](docs/MOD_007.md)、[模组 008](docs/MOD_008.md)、[模组 009](docs/MOD_009.md)、[模组 010](docs/MOD_010.md)、[模组 011](docs/MOD_011.md)、[模组 012](docs/MOD_012.md)、[模组 013](docs/MOD_013.md)、[模组 014](docs/MOD_014.md)、[模组 015](docs/MOD_015.md)、[模组 016](docs/MOD_016.md) |
+| 验证记录 | [PoC 001](docs/POC_001.md)、[模组 002](docs/MOD_002.md)、[模组 003](docs/MOD_003.md)、[模组 004](docs/MOD_004.md)、[模组 005](docs/MOD_005.md)、[模组 006](docs/MOD_006.md)、[模组 007](docs/MOD_007.md)、[模组 008](docs/MOD_008.md)、[模组 009](docs/MOD_009.md)、[模组 010](docs/MOD_010.md)、[模组 011](docs/MOD_011.md)、[模组 012](docs/MOD_012.md)、[模组 013](docs/MOD_013.md)、[模组 014](docs/MOD_014.md)、[模组 015](docs/MOD_015.md)、[模组 016](docs/MOD_016.md)、[模组 017](docs/MOD_017.md) |
 | 范围与遗留问题 | [覆盖清单](docs/COVERAGE.md)、[已知问题](docs/KNOWN_ISSUES.md) |
 | 图片文字 | `locales/zh-CN/images.json`、`src/sudeki_loc/art.py`、`src/sudeki_loc/sqx.py` |
 
