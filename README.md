@@ -19,7 +19,7 @@ foreach ($n in "ui", "table", "layouts", "credits", "exe", "strings", "speech") 
 python tools/check_terms.py                      # 用名词表核对译文
 python tools/check_subtitles.py "$game\SudekiFix\subtitles"  # 核对字幕编号与时间
 ./tools/build-plugin.ps1                        # 需要 MSVC x86 生成工具
-python tools/sudeki.py build --game $game --preview --zip Sudeki-CN-mod-020
+python tools/sudeki.py build --game $game --preview --zip Sudeki-CN-mod-021
 python tests/check_package.py                  # 构建结果对照目录
 python tools/sudeki.py export                   # 改完目录后写回 seeds
 python -m unittest discover -s tests            # 格式测试；设 SUDEKI_GAME 可跑原版往返
