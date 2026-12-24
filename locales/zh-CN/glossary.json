@@ -3,11 +3,6 @@
  "locale": "zh-CN",
  "entries": [
   {
-   "source": "'Nuts'",
-   "preferred": "“纳茨”",
-   "category": "person"
-  },
-  {
    "source": "Abraham Mookie",
    "preferred": "亚伯拉罕·穆基",
    "category": "person"
@@ -109,6 +104,11 @@
    "category": "person"
   },
   {
+   "source": "Bareki",
+   "preferred": "巴雷基",
+   "category": "person"
+  },
+  {
    "source": "Ben Jeeter",
    "preferred": "本·吉特",
    "category": "person"
@@ -162,6 +162,17 @@
    "category": "person"
   },
   {
+   "source": "Bunny Lafsore",
+   "preferred": "邦尼·拉夫索",
+   "category": "person"
+  },
+  {
+   "source": "Cabal",
+   "preferred": "秘会",
+   "category": "person",
+   "note": "钓鱼俱乐部的名字"
+  },
+  {
    "source": "Cafu",
    "preferred": "卡夫",
    "category": "person"
@@ -212,6 +223,16 @@
    "category": "person"
   },
   {
+   "source": "Chosen One",
+   "preferred": "天选之人",
+   "category": "person"
+  },
+  {
+   "source": "chosen one",
+   "preferred": "天选之人",
+   "category": "person"
+  },
+  {
    "source": "Clevis",
    "preferred": "克莱维斯",
    "category": "person"
@@ -219,6 +240,11 @@
   {
    "source": "Clyde Muggin",
    "preferred": "克莱德·马金",
+   "category": "person"
+  },
+  {
+   "source": "Commander Geren",
+   "preferred": "杰伦指挥官",
    "category": "person"
   },
   {
@@ -234,6 +260,11 @@
   {
    "source": "Danny A",
    "preferred": "丹尼·A",
+   "category": "person"
+  },
+  {
+   "source": "Dark Lord",
+   "preferred": "黑暗之主",
    "category": "person"
   },
   {
@@ -302,6 +333,11 @@
    "category": "person"
   },
   {
+   "source": "Elite Guard",
+   "preferred": "精英卫队",
+   "category": "person"
+  },
+  {
    "source": "Elmer Brace",
    "preferred": "埃尔默·布雷斯",
    "category": "person"
@@ -314,6 +350,11 @@
   {
    "source": "Emily Rankin",
    "preferred": "埃米莉·兰金",
+   "category": "person"
+  },
+  {
+   "source": "Empress Tiffion",
+   "preferred": "蒂菲恩女皇",
    "category": "person"
   },
   {
@@ -334,6 +375,11 @@
   {
    "source": "Esser Casser",
    "preferred": "埃瑟·卡瑟",
+   "category": "person"
+  },
+  {
+   "source": "Estdale",
+   "preferred": "埃斯特代尔",
    "category": "person"
   },
   {
@@ -399,6 +445,11 @@
   {
    "source": "Galex",
    "preferred": "加莱克斯",
+   "category": "person"
+  },
+  {
+   "source": "General Arlo",
+   "preferred": "阿洛将军",
    "category": "person"
   },
   {
@@ -472,6 +523,12 @@
    "category": "person"
   },
   {
+   "source": "Haskilian",
+   "preferred": "哈斯基利亚",
+   "category": "person",
+   "note": "民族名，指人时用“哈斯基利亚人”"
+  },
+  {
    "source": "Hayton",
    "preferred": "海顿",
    "category": "person"
@@ -530,6 +587,11 @@
    "category": "person"
   },
   {
+   "source": "Jiembi",
+   "preferred": "吉恩比",
+   "category": "person"
+  },
+  {
    "source": "Jim",
    "preferred": "吉姆",
    "category": "person"
@@ -557,6 +619,11 @@
   {
    "source": "Kariston",
    "preferred": "卡里斯顿",
+   "category": "person"
+  },
+  {
+   "source": "Kariston the Wolf",
+   "preferred": "狼神卡里斯顿",
    "category": "person"
   },
   {
@@ -595,6 +662,11 @@
    "category": "person"
   },
   {
+   "source": "Knackles",
+   "preferred": "纳克尔斯",
+   "category": "person"
+  },
+  {
    "source": "Koof",
    "preferred": "库夫",
    "category": "person"
@@ -607,6 +679,11 @@
   {
    "source": "Kweeg",
    "preferred": "奎格",
+   "category": "person"
+  },
+  {
+   "source": "Lady Caprine",
+   "preferred": "卡普林女士",
    "category": "person"
   },
   {
@@ -627,6 +704,11 @@
   {
    "source": "Lebius",
    "preferred": "勒比乌斯",
+   "category": "person"
+  },
+  {
+   "source": "Lebius the Dragon",
+   "preferred": "巨龙勒比乌斯",
    "category": "person"
   },
   {
@@ -652,6 +734,34 @@
   {
    "source": "Lexie Lala",
    "preferred": "莱克西·拉拉",
+   "category": "person"
+  },
+  {
+   "source": "Liddon",
+   "preferred": "利登",
+   "category": "person"
+  },
+  {
+   "source": "Lighthouse Jim",
+   "preferred": "灯塔吉姆",
+   "category": "person"
+  },
+  {
+   "source": "Lord Farex Lore",
+   "preferred": "法雷克斯·洛尔大人",
+   "category": "person",
+   "allow": [
+    "法雷克斯·洛尔"
+   ]
+  },
+  {
+   "source": "Lord Mewsley",
+   "preferred": "缪斯利勋爵",
+   "category": "person"
+  },
+  {
+   "source": "Lord Talos",
+   "preferred": "塔洛斯大人",
    "category": "person"
   },
   {
@@ -730,6 +840,11 @@
    "category": "person"
   },
   {
+   "source": "Metreah",
+   "preferred": "梅特雷亚",
+   "category": "person"
+  },
+  {
    "source": "Michael Lyhane",
    "preferred": "迈克尔·莱恩",
    "category": "person"
@@ -760,8 +875,28 @@
    "category": "person"
   },
   {
+   "source": "Miss Lupa",
+   "preferred": "卢帕小姐",
+   "category": "person"
+  },
+  {
+   "source": "Mo the Great Cat",
+   "preferred": "巨猫莫",
+   "category": "person"
+  },
+  {
    "source": "Morgut",
    "preferred": "莫古特",
+   "category": "person"
+  },
+  {
+   "source": "Mr Cooney",
+   "preferred": "库尼先生",
+   "category": "person"
+  },
+  {
+   "source": "Mr. Cooney",
+   "preferred": "库尼先生",
    "category": "person"
   },
   {
@@ -787,6 +922,11 @@
   {
    "source": "Nikini",
    "preferred": "妮基妮",
+   "category": "person"
+  },
+  {
+   "source": "'Nuts'",
+   "preferred": "“纳茨”",
    "category": "person"
   },
   {
@@ -840,6 +980,24 @@
    "category": "person"
   },
   {
+   "source": "Princess Ailish",
+   "preferred": "艾丽什公主",
+   "category": "person",
+   "allow": [
+    "公主艾丽什"
+   ]
+  },
+  {
+   "source": "Professor Hayton",
+   "preferred": "海顿教授",
+   "category": "person"
+  },
+  {
+   "source": "Professor Keeble",
+   "preferred": "基布尔教授",
+   "category": "person"
+  },
+  {
    "source": "Pugley Popp",
    "preferred": "帕格利·波普",
    "category": "person"
@@ -847,6 +1005,14 @@
   {
    "source": "Queen Ghara",
    "preferred": "加拉女王",
+   "category": "person",
+   "allow": [
+    "蜘蛛女王加拉"
+   ]
+  },
+  {
+   "source": "Queen Lusica",
+   "preferred": "露西卡女王",
    "category": "person"
   },
   {
@@ -875,6 +1041,11 @@
    "category": "person"
   },
   {
+   "source": "Ravyl",
+   "preferred": "拉维尔",
+   "category": "person"
+  },
+  {
    "source": "Ravyl Xsinc",
    "preferred": "拉维尔·辛斯克",
    "category": "person"
@@ -887,6 +1058,16 @@
   {
    "source": "Remi",
    "preferred": "蕾米",
+   "category": "person"
+  },
+  {
+   "source": "Reverend Casser",
+   "preferred": "卡瑟牧师",
+   "category": "person"
+  },
+  {
+   "source": "Reverend Clevis",
+   "preferred": "克莱维斯牧师",
    "category": "person"
   },
   {
@@ -976,6 +1157,12 @@
    "category": "person"
   },
   {
+   "source": "siren",
+   "preferred": "海妖",
+   "category": "person",
+   "note": "指纳萨莉亚"
+  },
+  {
    "source": "Stanton Rosso",
    "preferred": "斯坦顿·罗索",
    "category": "person"
@@ -1031,6 +1218,11 @@
    "category": "person"
   },
   {
+   "source": "Tetsu the Unifier",
+   "preferred": "统一者泰苏",
+   "category": "person"
+  },
+  {
    "source": "Tiffion",
    "preferred": "蒂菲恩",
    "category": "person"
@@ -1046,6 +1238,12 @@
    "category": "person"
   },
   {
+   "source": "Transentine",
+   "preferred": "特兰森提亚",
+   "category": "person",
+   "note": "Transentia 的形容词"
+  },
+  {
    "source": "Tuomas",
    "preferred": "托马斯",
    "category": "person"
@@ -1053,6 +1251,11 @@
   {
    "source": "Umberto Hightower",
    "preferred": "翁贝托·海托华",
+   "category": "person"
+  },
+  {
+   "source": "Verger",
+   "preferred": "教堂执事",
    "category": "person"
   },
   {
@@ -1096,6 +1299,16 @@
    "category": "person"
   },
   {
+   "source": "Abandoned Checkpoint",
+   "preferred": "废弃检查站",
+   "category": "place"
+  },
+  {
+   "source": "Aequoris Falls",
+   "preferred": "伊考瑞斯瀑布",
+   "category": "place"
+  },
+  {
    "source": "Akloria",
    "preferred": "阿克洛里亚",
    "category": "place"
@@ -1103,6 +1316,26 @@
   {
    "source": "Aklorian Stronghold",
    "preferred": "阿克洛里亚要塞",
+   "category": "place"
+  },
+  {
+   "source": "Antoine's Inn",
+   "preferred": "安托万旅馆",
+   "category": "place"
+  },
+  {
+   "source": "Armory",
+   "preferred": "军械库",
+   "category": "place"
+  },
+  {
+   "source": "Ashenbark Woods",
+   "preferred": "灰皮林",
+   "category": "place"
+  },
+  {
+   "source": "Bareki-Mo",
+   "preferred": "巴雷基莫",
    "category": "place"
   },
   {
@@ -1121,8 +1354,48 @@
    "category": "place"
   },
   {
+   "source": "Brightwater Beach",
+   "preferred": "明水海滩",
+   "category": "place"
+  },
+  {
+   "source": "Brightwater Lighthouse",
+   "preferred": "明水灯塔",
+   "category": "place"
+  },
+  {
+   "source": "Brightwater Thicket",
+   "preferred": "明水灌木林",
+   "category": "place"
+  },
+  {
    "source": "Caprine's Keep",
    "preferred": "卡普林要塞",
+   "category": "place"
+  },
+  {
+   "source": "Castle Checkpoint",
+   "preferred": "城堡检查站",
+   "category": "place"
+  },
+  {
+   "source": "Chamber of the Sacred Bowl",
+   "preferred": "圣碗之室",
+   "category": "place"
+  },
+  {
+   "source": "Clockwork Road",
+   "preferred": "发条之路",
+   "category": "place"
+  },
+  {
+   "source": "Coastal Balcony",
+   "preferred": "海滨阳台",
+   "category": "place"
+  },
+  {
+   "source": "Commander's Tower",
+   "preferred": "指挥官塔楼",
    "category": "place"
   },
   {
@@ -1131,9 +1404,31 @@
    "category": "place"
   },
   {
+   "source": "Cooper's Tavern",
+   "preferred": "库普斯酒馆",
+   "category": "place",
+   "note": "同 Coop's Tavern"
+  },
+  {
+   "source": "Coop's Tavern",
+   "preferred": "库普斯酒馆",
+   "category": "place"
+  },
+  {
+   "source": "Copper Field",
+   "preferred": "铜之原野",
+   "category": "place"
+  },
+  {
    "source": "Copper Fields",
    "preferred": "铜之原野",
    "category": "place"
+  },
+  {
+   "source": "Council Room",
+   "preferred": "议会厅",
+   "category": "place",
+   "note": "与 courtroom“议事厅”区分"
   },
   {
    "source": "courtroom",
@@ -1162,8 +1457,39 @@
    "category": "place"
   },
   {
+   "source": "dark lands",
+   "preferred": "黑暗之地",
+   "category": "place",
+   "note": "指阿克洛里亚"
+  },
+  {
+   "source": "Darkened Gardens",
+   "preferred": "幽暗花园",
+   "category": "place"
+  },
+  {
+   "source": "darklands",
+   "preferred": "黑暗之地",
+   "category": "place"
+  },
+  {
+   "source": "Dead Fish Cave",
+   "preferred": "死鱼洞",
+   "category": "place"
+  },
+  {
    "source": "Devil's Belch Canyon",
    "preferred": "恶魔嗝峡谷",
+   "category": "place"
+  },
+  {
+   "source": "Dinea's Watchtower",
+   "preferred": "迪妮亚的瞭望塔",
+   "category": "place"
+  },
+  {
+   "source": "Dragon Chamber",
+   "preferred": "巨龙之室",
    "category": "place"
   },
   {
@@ -1172,8 +1498,33 @@
    "category": "place"
   },
   {
+   "source": "Eagle Chamber",
+   "preferred": "雄鹰之室",
+   "category": "place"
+  },
+  {
+   "source": "Eagle Rock",
+   "preferred": "鹰岩",
+   "category": "place"
+  },
+  {
+   "source": "Endless Stairs Cavern",
+   "preferred": "无尽阶梯洞穴",
+   "category": "place"
+  },
+  {
+   "source": "Excavation Site",
+   "preferred": "挖掘现场",
+   "category": "place"
+  },
+  {
    "source": "Farex's Tomb",
    "preferred": "法雷克斯之墓",
+   "category": "place"
+  },
+  {
+   "source": "Fatty's Scrapyard",
+   "preferred": "胖子废料场",
    "category": "place"
   },
   {
@@ -1182,8 +1533,28 @@
    "category": "place"
   },
   {
+   "source": "Fire Pits",
+   "preferred": "火坑",
+   "category": "place"
+  },
+  {
+   "source": "Fountain Room",
+   "preferred": "喷泉厅",
+   "category": "place"
+  },
+  {
    "source": "Gatehouse",
    "preferred": "门楼",
+   "category": "place"
+  },
+  {
+   "source": "Geren's Pass",
+   "preferred": "杰伦隘口",
+   "category": "place"
+  },
+  {
+   "source": "Hall of Heads",
+   "preferred": "头颅大厅",
    "category": "place"
   },
   {
@@ -1212,9 +1583,82 @@
    "category": "place"
   },
   {
+   "source": "Illumina Countryside",
+   "preferred": "伊鲁米娜乡野",
+   "category": "place"
+  },
+  {
+   "source": "Inner Bailey Courtyard",
+   "preferred": "内庭院",
+   "category": "place"
+  },
+  {
+   "source": "Jim's Lighthouse",
+   "preferred": "吉姆的灯塔",
+   "category": "place"
+  },
+  {
+   "source": "Kamo's Emporium",
+   "preferred": "卡莫商场",
+   "category": "place"
+  },
+  {
+   "source": "King's Road",
+   "preferred": "国王大道",
+   "category": "place"
+  },
+  {
+   "source": "Krenn Vision",
+   "preferred": "克伦视界",
+   "category": "place"
+  },
+  {
+   "source": "Long Gallery",
+   "preferred": "长廊",
+   "category": "place"
+  },
+  {
+   "source": "Main Power Plant",
+   "preferred": "主发电厂",
+   "category": "place"
+  },
+  {
+   "source": "Mandrik's Cave",
+   "preferred": "曼德里克的洞穴",
+   "category": "place"
+  },
+  {
+   "source": "Mewsley Mansion",
+   "preferred": "缪斯利宅邸",
+   "category": "place"
+  },
+  {
+   "source": "Mewsley Warehouse",
+   "preferred": "缪斯利仓库",
+   "category": "place"
+  },
+  {
+   "source": "Mill Field",
+   "preferred": "磨坊原野",
+   "category": "place"
+  },
+  {
    "source": "Mount Lore",
    "preferred": "洛尔山",
    "category": "place"
+  },
+  {
+   "source": "Mural Chamber",
+   "preferred": "壁画之室",
+   "category": "place"
+  },
+  {
+   "source": "Nassaria's Grotto",
+   "preferred": "纳萨莉亚的洞窟",
+   "category": "place",
+   "allow": [
+    "纳萨莉亚洞窟"
+   ]
   },
   {
    "source": "Natatorium",
@@ -1230,8 +1674,33 @@
    ]
   },
   {
+   "source": "Nikini's Inn",
+   "preferred": "妮基妮旅店",
+   "category": "place"
+  },
+  {
+   "source": "Nolan Farm",
+   "preferred": "诺兰农场",
+   "category": "place"
+  },
+  {
+   "source": "North Courtyard",
+   "preferred": "北庭院",
+   "category": "place"
+  },
+  {
    "source": "Nutz's Smithy",
    "preferred": "纳茨铁匠铺",
+   "category": "place"
+  },
+  {
+   "source": "Observatory",
+   "preferred": "天文台",
+   "category": "place"
+  },
+  {
+   "source": "Old Barracks",
+   "preferred": "旧兵营",
    "category": "place"
   },
   {
@@ -1245,8 +1714,28 @@
    "category": "place"
   },
   {
+   "source": "Palace Corridors",
+   "preferred": "宫殿走廊",
+   "category": "place"
+  },
+  {
    "source": "Parham County",
    "preferred": "帕勒姆郡",
+   "category": "place"
+  },
+  {
+   "source": "Path of Mo",
+   "preferred": "莫之路",
+   "category": "place"
+  },
+  {
+   "source": "Path of Totems",
+   "preferred": "图腾之路",
+   "category": "place"
+  },
+  {
+   "source": "Portal Site",
+   "preferred": "传送门遗址",
    "category": "place"
   },
   {
@@ -1265,13 +1754,89 @@
    "category": "place"
   },
   {
+   "source": "Rivet Point",
+   "preferred": "铆钉角",
+   "category": "place"
+  },
+  {
+   "source": "Road of Burials",
+   "preferred": "墓葬之路",
+   "category": "place"
+  },
+  {
+   "source": "Royal Burial Grounds",
+   "preferred": "皇家墓地",
+   "category": "place"
+  },
+  {
+   "source": "Royal Mail",
+   "preferred": "皇家邮政",
+   "category": "place"
+  },
+  {
+   "source": "Ruined Courtyard",
+   "preferred": "废弃庭院",
+   "category": "place"
+  },
+  {
+   "source": "Rusty Cog",
+   "preferred": "锈齿轮",
+   "category": "place"
+  },
+  {
+   "source": "Rusty Cog Tavern",
+   "preferred": "锈齿轮酒馆",
+   "category": "place"
+  },
+  {
+   "source": "Salty Dog Inn",
+   "preferred": "咸狗旅店",
+   "category": "place"
+  },
+  {
+   "source": "Shadani Encampment",
+   "preferred": "沙达尼营地",
+   "category": "place"
+  },
+  {
    "source": "Shadani-Mo",
    "preferred": "沙达尼莫",
    "category": "place"
   },
   {
+   "source": "Shadow Nexus",
+   "preferred": "暗影枢纽",
+   "category": "place"
+  },
+  {
+   "source": "Shadow Realm",
+   "preferred": "暗影国度",
+   "category": "place",
+   "note": "同 Realm of Shadows"
+  },
+  {
    "source": "Shadow World",
    "preferred": "暗影世界",
+   "category": "place"
+  },
+  {
+   "source": "Shepherd Road",
+   "preferred": "牧羊人之路",
+   "category": "place"
+  },
+  {
+   "source": "Shrine Road",
+   "preferred": "神龛之路",
+   "category": "place"
+  },
+  {
+   "source": "Shrine to Mo",
+   "preferred": "莫之神龛",
+   "category": "place"
+  },
+  {
+   "source": "Singing Siren Chamber",
+   "preferred": "海妖歌唱之室",
    "category": "place"
   },
   {
@@ -1311,6 +1876,16 @@
    "note": "世界名；制作名单里指游戏名时保留 Sudeki"
   },
   {
+   "source": "Susto's Gorge",
+   "preferred": "苏斯托峡谷",
+   "category": "place"
+  },
+  {
+   "source": "Talos' Tower",
+   "preferred": "塔洛斯之塔",
+   "category": "place"
+  },
+  {
    "source": "Temple of Mo",
    "preferred": "莫之神殿",
    "category": "place"
@@ -1336,8 +1911,18 @@
    "category": "place"
   },
   {
+   "source": "Throne of Mo",
+   "preferred": "莫之王座",
+   "category": "place"
+  },
+  {
    "source": "Tiffion Harbor",
    "preferred": "蒂菲恩港",
+   "category": "place"
+  },
+  {
+   "source": "Training Yard",
+   "preferred": "训练场",
    "category": "place"
   },
   {
@@ -1346,8 +1931,38 @@
    "category": "place"
   },
   {
+   "source": "Transentia Airways",
+   "preferred": "特兰森提亚航空",
+   "category": "place"
+  },
+  {
    "source": "Transentia City",
    "preferred": "特兰森提亚城",
+   "category": "place"
+  },
+  {
+   "source": "Transentia University",
+   "preferred": "特兰森提亚大学",
+   "category": "place"
+  },
+  {
+   "source": "Transentine University",
+   "preferred": "特兰森提亚大学",
+   "category": "place"
+  },
+  {
+   "source": "Treasure Room",
+   "preferred": "藏宝室",
+   "category": "place"
+  },
+  {
+   "source": "Tree of Woe",
+   "preferred": "悲哀之树",
+   "category": "place"
+  },
+  {
+   "source": "Tritus' Cave",
+   "preferred": "特里图斯的洞穴",
    "category": "place"
   },
   {
@@ -1356,8 +1971,29 @@
    "category": "place"
   },
   {
+   "source": "Void",
+   "preferred": "虚空",
+   "category": "place",
+   "note": "与暗影国度、黑暗之地区分"
+  },
+  {
    "source": "Vosser's Peaks",
    "preferred": "沃瑟峰",
+   "category": "place"
+  },
+  {
+   "source": "Way Shrine",
+   "preferred": "路边神龛",
+   "category": "place"
+  },
+  {
+   "source": "Wieloe's Gully",
+   "preferred": "维洛冲沟",
+   "category": "place"
+  },
+  {
+   "source": "Woluf Valley",
+   "preferred": "沃鲁夫山谷",
    "category": "place"
   },
   {
@@ -1477,7 +2113,7 @@
   },
   {
    "source": "Extractoclaw",
-   "preferred": "抽取之爪",
+   "preferred": "采掘之爪",
    "category": "creature"
   },
   {
@@ -1492,8 +2128,9 @@
   },
   {
    "source": "Grotesque",
-   "preferred": "怪物",
-   "category": "creature"
+   "preferred": "畸形怪",
+   "category": "creature",
+   "note": "怪物名；泛指的 monster 才译“怪物”"
   },
   {
    "source": "Horror",
@@ -1582,6 +2219,11 @@
    "category": "creature"
   },
   {
+   "source": "mermaid",
+   "preferred": "美人鱼",
+   "category": "creature"
+  },
+  {
    "source": "Myrmidon",
    "preferred": "铁卫",
    "category": "creature"
@@ -1599,6 +2241,11 @@
   {
    "source": "Pirouette",
    "preferred": "回旋者",
+   "category": "creature"
+  },
+  {
+   "source": "Queen Glue Spider",
+   "preferred": "胶蛛女王",
    "category": "creature"
   },
   {
@@ -1629,6 +2276,11 @@
   {
    "source": "Slayer",
    "preferred": "屠戮者",
+   "category": "creature"
+  },
+  {
+   "source": "Spirits of Yore",
+   "preferred": "往昔之魂",
    "category": "creature"
   },
   {
@@ -1719,6 +2371,11 @@
   {
    "source": "Amaranth Drink",
    "preferred": "苋红饮料",
+   "category": "item"
+  },
+  {
+   "source": "Amethyst Panacea",
+   "preferred": "紫水晶万灵药",
    "category": "item"
   },
   {
@@ -1842,6 +2499,11 @@
    "category": "item"
   },
   {
+   "source": "Colvinator",
+   "preferred": "科尔文机",
+   "category": "item"
+  },
+  {
    "source": "Combat Boost Scroll",
    "preferred": "战斗增益卷轴",
    "category": "item"
@@ -1887,8 +2549,18 @@
    "category": "item"
   },
   {
+   "source": "crystal machine",
+   "preferred": "水晶机器",
+   "category": "item"
+  },
+  {
    "source": "Crystal Reef Key",
    "preferred": "水晶礁钥匙",
+   "category": "item"
+  },
+  {
+   "source": "crystal tower",
+   "preferred": "水晶塔",
    "category": "item"
   },
   {
@@ -1982,6 +2654,11 @@
    "category": "item"
   },
   {
+   "source": "Eye of Illumina",
+   "preferred": "伊鲁米娜之眼",
+   "category": "item"
+  },
+  {
    "source": "Fallen Warrior's Skull",
    "preferred": "阵亡战士的头骨",
    "category": "item"
@@ -2062,6 +2739,12 @@
    "category": "item"
   },
   {
+   "source": "Health Potion",
+   "preferred": "治疗药水",
+   "category": "item",
+   "note": "同 Healing Potion"
+  },
+  {
    "source": "Heart Circuit",
    "preferred": "心形电路",
    "category": "item"
@@ -2079,6 +2762,11 @@
   {
    "source": "Holy Nectar",
    "preferred": "神圣甘露",
+   "category": "item"
+  },
+  {
+   "source": "Holy Symbol",
+   "preferred": "圣徽",
    "category": "item"
   },
   {
@@ -2132,6 +2820,11 @@
   {
    "source": "Jakome",
    "preferred": "贾科姆",
+   "category": "item"
+  },
+  {
+   "source": "jetpack",
+   "preferred": "火箭背包",
    "category": "item"
   },
   {
@@ -2343,6 +3036,11 @@
    ]
   },
   {
+   "source": "Parrot Feather",
+   "preferred": "鹦鹉羽毛",
+   "category": "item"
+  },
+  {
    "source": "Parrot's Feather",
    "preferred": "鹦鹉羽毛",
    "category": "item"
@@ -2403,6 +3101,12 @@
    "category": "item"
   },
   {
+   "source": "Raw Transentium",
+   "preferred": "特兰森原矿",
+   "category": "item",
+   "note": "同 Raw Mineral 指的矿物"
+  },
+  {
    "source": "Recruit's Sword",
    "preferred": "新兵之剑",
    "category": "item"
@@ -2433,6 +3137,11 @@
    "category": "item"
   },
   {
+   "source": "Rocket Pack",
+   "preferred": "火箭背包",
+   "category": "item"
+  },
+  {
    "source": "Royal Potion",
    "preferred": "皇家药水",
    "category": "item"
@@ -2441,6 +3150,12 @@
    "source": "Royal Scepter",
    "preferred": "皇家权杖",
    "category": "item"
+  },
+  {
+   "source": "Royal Staff",
+   "preferred": "皇家权杖",
+   "category": "item",
+   "note": "同 Royal Scepter"
   },
   {
    "source": "Runic Blade",
@@ -2488,6 +3203,11 @@
    "category": "item"
   },
   {
+   "source": "Shadow Stone",
+   "preferred": "暗影石",
+   "category": "item"
+  },
+  {
    "source": "Shadowstone",
    "preferred": "暗影石",
    "category": "item"
@@ -2495,6 +3215,11 @@
   {
    "source": "Shalizeh",
    "preferred": "沙丽泽",
+   "category": "item"
+  },
+  {
+   "source": "Sheet Music",
+   "preferred": "乐谱",
    "category": "item"
   },
   {
@@ -2643,8 +3368,13 @@
    "category": "item"
   },
   {
+   "source": "Vampire Bat Fanged Rune",
+   "preferred": "吸血鬼之牙符文",
+   "category": "item"
+  },
+  {
    "source": "Vampire Fanged Scroll",
-   "preferred": "吸血獠牙卷轴",
+   "preferred": "吸血鬼之牙卷轴",
    "category": "item"
   },
   {
@@ -2793,11 +3523,6 @@
    "category": "skill"
   },
   {
-   "source": "Shadow Nexus",
-   "preferred": "暗影枢纽",
-   "category": "skill"
-  },
-  {
    "source": "Shin Splitter",
    "preferred": "断胫斩",
    "category": "skill"
@@ -2898,6 +3623,14 @@
    "category": "effect"
   },
   {
+   "source": "Boost",
+   "preferred": "增益",
+   "category": "effect",
+   "allow": [
+    "强化"
+   ]
+  },
+  {
    "source": "Combat Boost",
    "preferred": "战斗增益",
    "category": "effect"
@@ -2941,6 +3674,19 @@
    ]
   },
   {
+   "source": "Haste",
+   "preferred": "加速",
+   "category": "effect"
+  },
+  {
+   "source": "Hasten",
+   "preferred": "加速",
+   "category": "effect",
+   "allow": [
+    "加快"
+   ]
+  },
+  {
    "source": "Heart Seeker",
    "preferred": "寻心",
    "category": "effect"
@@ -2966,9 +3712,27 @@
    "category": "effect"
   },
   {
+   "source": "Protect",
+   "preferred": "防护",
+   "category": "effect",
+   "allow": [
+    "保护"
+   ],
+   "note": "状态名；普通动词用“保护”"
+  },
+  {
    "source": "Razor Edged",
    "preferred": "剃刀刃",
    "category": "effect"
+  },
+  {
+   "source": "Regen",
+   "preferred": "再生",
+   "category": "effect",
+   "allow": [
+    "恢复"
+   ],
+   "note": "状态名"
   },
   {
    "source": "Slow",
@@ -2993,6 +3757,11 @@
    "category": "effect"
   },
   {
+   "source": "Stun",
+   "preferred": "眩晕",
+   "category": "effect"
+  },
+  {
    "source": "Vampire Fang",
    "preferred": "吸血鬼之牙",
    "category": "effect"
@@ -3011,8 +3780,65 @@
    "category": "system"
   },
   {
+   "source": "Agility",
+   "preferred": "敏捷",
+   "category": "system"
+  },
+  {
+   "source": "Assassin",
+   "preferred": "刺客",
+   "category": "system"
+  },
+  {
+   "source": "Bodyguard",
+   "preferred": "防御",
+   "category": "system",
+   "note": "队友战术名，与选项列表一致"
+  },
+  {
+   "source": "Chain Attack",
+   "preferred": "连锁攻击",
+   "category": "system"
+  },
+  {
+   "source": "Champion",
+   "preferred": "勇者",
+   "category": "system",
+   "note": "队友战术名"
+  },
+  {
    "source": "Combo",
    "preferred": "连招",
+   "category": "system"
+  },
+  {
+   "source": "Combo Bar",
+   "preferred": "连招槽",
+   "category": "system"
+  },
+  {
+   "source": "Constitution",
+   "preferred": "体质",
+   "category": "system"
+  },
+  {
+   "source": "Critical Chance",
+   "preferred": "暴击率",
+   "category": "system"
+  },
+  {
+   "source": "critical damage",
+   "preferred": "暴击",
+   "category": "system"
+  },
+  {
+   "source": "critical hit",
+   "preferred": "暴击",
+   "category": "system"
+  },
+  {
+   "source": "Crush",
+   "preferred": "打击",
    "category": "system"
   },
   {
@@ -3031,6 +3857,11 @@
    "category": "system"
   },
   {
+   "source": "First-Person View",
+   "preferred": "第一人称视角",
+   "category": "system"
+  },
+  {
    "source": "Florin",
    "preferred": "弗罗林",
    "category": "system",
@@ -3042,6 +3873,51 @@
    "category": "system"
   },
   {
+   "source": "Heavy Attack",
+   "preferred": "重攻击",
+   "category": "system"
+  },
+  {
+   "source": "Iron Fortress",
+   "preferred": "铁壁",
+   "category": "system"
+  },
+  {
+   "source": "Light Attack",
+   "preferred": "轻攻击",
+   "category": "system"
+  },
+  {
+   "source": "Local Map",
+   "preferred": "区域地图",
+   "category": "system"
+  },
+  {
+   "source": "Main Menu",
+   "preferred": "主菜单",
+   "category": "system"
+  },
+  {
+   "source": "Monster Compendium",
+   "preferred": "怪物图鉴",
+   "category": "system"
+  },
+  {
+   "source": "Nav Map",
+   "preferred": "导航地图",
+   "category": "system"
+  },
+  {
+   "source": "Navigation Map",
+   "preferred": "导航地图",
+   "category": "system"
+  },
+  {
+   "source": "Pierce",
+   "preferred": "穿刺",
+   "category": "system"
+  },
+  {
    "source": "Power",
    "preferred": "魔力",
    "category": "system",
@@ -3049,6 +3925,11 @@
     "发电",
     "威力"
    ]
+  },
+  {
+   "source": "Quest Log",
+   "preferred": "任务日志",
+   "category": "system"
   },
   {
    "source": "Quick Menu",
@@ -3062,8 +3943,23 @@
    "note": "指 1 至 4 号快捷使用；具体物品称“快捷物品”"
   },
   {
+   "source": "Retreat",
+   "preferred": "撤退",
+   "category": "system"
+  },
+  {
+   "source": "Rune Slot",
+   "preferred": "符文槽",
+   "category": "system"
+  },
+  {
    "source": "Skill",
    "preferred": "技能",
+   "category": "system"
+  },
+  {
+   "source": "Skill Attack",
+   "preferred": "技能攻击",
    "category": "system"
   },
   {
@@ -3077,8 +3973,28 @@
    "category": "system"
   },
   {
+   "source": "Strength",
+   "preferred": "力量",
+   "category": "system"
+  },
+  {
    "source": "Sweep Attack",
    "preferred": "横扫攻击",
+   "category": "system"
+  },
+  {
+   "source": "Sworn Brother",
+   "preferred": "结义兄弟",
+   "category": "system"
+  },
+  {
+   "source": "Willpower",
+   "preferred": "意志",
+   "category": "system"
+  },
+  {
+   "source": "World Map",
+   "preferred": "世界地图",
    "category": "system"
   },
   {
@@ -3087,9 +4003,74 @@
    "category": "lore"
   },
   {
+   "source": "Aklorian Army",
+   "preferred": "阿克洛里亚军队",
+   "category": "lore"
+  },
+  {
+   "source": "central processing unit",
+   "preferred": "中央处理器",
+   "category": "lore"
+  },
+  {
+   "source": "champions",
+   "preferred": "守护者",
+   "category": "lore",
+   "note": "泰苏的四位守护者"
+  },
+  {
+   "source": "Elevator",
+   "preferred": "升降机",
+   "category": "lore"
+  },
+  {
+   "source": "elevator",
+   "preferred": "升降机",
+   "category": "lore"
+  },
+  {
+   "source": "Krenn System",
+   "preferred": "克伦系统",
+   "category": "lore"
+  },
+  {
+   "source": "nirvana",
+   "preferred": "极乐之地",
+   "category": "lore"
+  },
+  {
    "source": "Peace Shield",
    "preferred": "和平护盾",
    "category": "lore"
+  },
+  {
+   "source": "portal",
+   "preferred": "传送门",
+   "category": "lore"
+  },
+  {
+   "source": "Prophecies of Omnia",
+   "preferred": "奥姆尼亚预言",
+   "category": "lore"
+  },
+  {
+   "source": "Science Officer",
+   "preferred": "科学官",
+   "category": "lore"
+  },
+  {
+   "source": "Scriptures of Mo",
+   "preferred": "莫之经文",
+   "category": "lore"
+  },
+  {
+   "source": "teleport",
+   "preferred": "瞬移",
+   "category": "lore",
+   "allow": [
+    "传送"
+   ],
+   "note": "阿肯虫的能力译“瞬移”，传送门和法术译“传送”"
   },
   {
    "source": "Time of Separation",
@@ -3103,6 +4084,11 @@
    "allow": [
     "特兰森"
    ]
+  },
+  {
+   "source": "Trials of Mo",
+   "preferred": "莫之试炼",
+   "category": "lore"
   },
   {
    "source": "Vessel of Souls",
