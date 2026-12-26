@@ -178,3 +178,109 @@ class SpeechFile:
             head += struct.pack("<HII", bid, base + len(data), len(blk))
             data += blk
         return bytes(head + data)
+
+
+# ------------------------------------------------- multi-language UI table
+@dataclass
+class UiTable:
+    """Keyed UI texts in all languages (entry hash 0x80B93434).
+
+    ``u16 version, u16 languages, u16 count``; per item ``u16 flag,
+    u16 key length, key (ASCII)`` and per language ``u16 chars`` + UTF-16LE.
+    Language 0 is English.
+    """
+
+    version: int
+    languages: int
+    items: list[tuple[int, str, list[str]]]
+
+    @classmethod
+    def parse(cls, b: bytes) -> "UiTable":
+        ver, nl, n = struct.unpack_from("<3H", b, 0)
+        p = 6
+        items = []
+        for _ in range(n):
+            flag, k = struct.unpack_from("<HH", b, p)
+            key = b[p + 4:p + 4 + k].decode("ascii")
+            p += 4 + k
+            row = []
+            for _ in range(nl):
+                (c,) = struct.unpack_from("<H", b, p)
+                row.append(b[p + 2:p + 2 + 2 * c].decode("utf-16le"))
+                p += 2 + 2 * c
+            items.append((flag, key, row))
+        if p != len(b):
+            raise ValueError("trailing bytes in UI table")
+        if len({k for _, k, _ in items}) != len(items):
+            raise ValueError("duplicate key in UI table")
+        return cls(ver, nl, items)
+
+    def build(self) -> bytes:
+        out = bytearray(struct.pack("<3H", self.version, self.languages, len(self.items)))
+        for flag, key, row in self.items:
+            out += struct.pack("<HH", flag, len(key)) + key.encode("ascii")
+            for s in row:
+                enc = s.encode("utf-16le")
+                out += struct.pack("<H", len(enc) // 2) + enc
+        return bytes(out)
+
+
+# ------------------------------------------------ UIICONGROUP<menu>ENG.UIDATA
+class LayoutFile:
+    """Compiled menu screen with embedded texts.
+
+    ``u32 size, u32 version, u32 count`` and ``count`` directory records
+    ``(u32 object id, u32 type, u32 offset, u32 size)``; offsets count from
+    the end of the directory. Type 2 is a label and type 3 a plain string.
+    Both end with a zero-padded buffer of 512 UTF-16 units, so texts are
+    replaced in place and the file keeps its size. ``slots`` maps the byte
+    offset of each non-empty buffer to its text.
+    """
+
+    CHARS = 512
+    SIZES = {2: 0x424, 3: 0x404}
+
+    def __init__(self, data: bytes):
+        self.data = bytearray(data)
+        self.slots: dict[int, str] = {}
+        size, _version, n = struct.unpack_from("<3I", data, 0)
+        base = 12 + 16 * n
+        for i in range(n):
+            _id, kind, off, rec = struct.unpack_from("<4I", data, 12 + 16 * i)
+            if kind in self.SIZES:
+                if rec != self.SIZES[kind]:
+                    raise ValueError(f"record {i}: type {kind} with size {rec:#x}")
+                o = base + off + rec - 2 * self.CHARS
+                if self.text(o):
+                    self.slots[o] = self.text(o)
+        if not base < size <= len(data):
+            raise ValueError("bad layout header")
+
+    def put(self, offset: int, text: str) -> None:
+        if offset not in self.slots:
+            raise KeyError(f"no text buffer at {offset:#x}")
+        enc = text.encode("utf-16le")
+        if len(enc) // 2 >= self.CHARS:
+            raise ValueError(f"text at {offset:#x} exceeds {self.CHARS - 1} characters")
+        self.data[offset:offset + 2 * self.CHARS] = enc.ljust(2 * self.CHARS, b"\0")
+        self.slots[offset] = text
+
+    def text(self, offset: int) -> str:
+        raw = bytes(self.data[offset:offset + 2 * self.CHARS]).decode("utf-16le")
+        return raw.split("\0", 1)[0]
+
+    def build(self) -> bytes:
+        return bytes(self.data)
+
+
+# ------------------------------------------------------------------ Credits.Lst
+class Credits:
+    """``Credits.Lst``: UTF-16LE text with a byte order mark, CRLF lines."""
+
+    def __init__(self, data: bytes):
+        if data[:2] != b"\xff\xfe":
+            raise ValueError("Credits.Lst has no byte order mark")
+        self.lines = data[2:].decode("utf-16le").split("\r\n")
+
+    def build(self) -> bytes:
+        return b"\xff\xfe" + "\r\n".join(self.lines).encode("utf-16le")

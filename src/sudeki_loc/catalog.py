@@ -6,13 +6,15 @@ import json
 from pathlib import Path
 
 LOCALE = "zh-CN"
+NAMES = ("ui", "table", "layouts", "credits", "exe", "strings", "speech")
 
 
 def sha(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def entry(id_: str, resource: str, context: str, role: str, source: str) -> dict:
+def entry(id_: str, resource: str, context: str, role: str, source: str, keep: str = "") -> dict:
+    """``keep`` is the reason why a source text stays as it is."""
     empty = source == ""
     return {
         "id": id_,
@@ -21,11 +23,11 @@ def entry(id_: str, resource: str, context: str, role: str, source: str) -> dict
         "text_role": role,
         "source": source,
         "source_sha256": sha(source),
-        "target": "" if empty else None,
-        "disposition": "intentional_empty" if empty else "untranslated",
+        "target": "" if empty else source if keep else None,
+        "disposition": "intentional_empty" if empty else "keep_source" if keep else "untranslated",
         "review": "draft",
         "review_source_sha256": None,
-        "reason": "source is empty" if empty else "",
+        "reason": "source is empty" if empty else keep,
     }
 
 
@@ -42,6 +44,8 @@ def merge(fresh: list[dict], old: dict | None) -> tuple[list[dict], dict]:
             continue
         keep = dict(o)
         keep["resource"] = e["resource"]
+        if keep["review"] == "draft":
+            keep["text_role"] = e["text_role"]
         if not keep.get("context"):
             keep["context"] = e["context"]
         if o["source_sha256"] != e["source_sha256"]:
